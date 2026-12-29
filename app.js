@@ -3,7 +3,7 @@ const featuredProjects = [
     id: "twiggy-genie",
     number: "01",
     title: "Twiggy Genie",
-    category: "ai",
+    category: ["ai", "backend"],
     categoryLabel: "APPLIED AI / AGENTIC COMMERCE",
     summary: "An AI food-ordering experience with one important rule: the model can help decide what you want, but code decides what can actually be ordered.",
     tags: ["Next.js", "TypeScript", "MCP", "Supabase", "PostgreSQL"],
@@ -38,7 +38,7 @@ const featuredProjects = [
     id: "unipay",
     number: "02",
     title: "Unipay",
-    category: "product",
+    category: ["product", "backend"],
     categoryLabel: "BACKEND ENGINEERING / FINTECH SIMULATION",
     summary: "A multi-currency wallet simulation built around atomic database transactions, idempotent transfers and an auditable ledger.",
     tags: ["React", "TypeScript", "PostgreSQL", "Supabase", "SQL"],
@@ -208,7 +208,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 function projectCard(project) {
   return `
-    <article class="project-card reveal-up" data-category="${project.category}" data-project-card="${project.id}">
+    <article class="project-card reveal-up" data-category="${Array.isArray(project.category) ? project.category.join(" ") : project.category}" data-project-card="${project.id}">
       <div class="project-art art-${project.id}">${projectVisuals[project.id]}</div>
       <div class="project-card-content">
         <div class="project-meta"><span>${project.categoryLabel}</span><span>CASE ${project.number}</span></div>
@@ -283,7 +283,8 @@ filterButtons.forEach(button => {
       item.setAttribute("aria-pressed", String(active));
     });
     projectsGrid.querySelectorAll("[data-project-card]").forEach((card, index) => {
-      const show = filter === "all" || card.dataset.category === filter;
+      const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
+      const show = filter === "all" || categories.includes(filter);
       if (show) {
         card.classList.remove("is-filtered");
         card.classList.remove("is-entering");
