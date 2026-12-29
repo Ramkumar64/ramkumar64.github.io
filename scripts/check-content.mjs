@@ -22,6 +22,9 @@ assert.ok(css.includes("@media(max-width:760px)"), "Mobile responsive layout is 
 assert.ok(js.includes("IntersectionObserver"), "Scroll reveal observer is required");
 assert.ok(js.includes("requestAnimationFrame"), "Canvas animation loop is required");
 assert.ok(js.includes("aria-pressed"), "Project filters must expose their state");
+assert.ok(html.includes('data-filter="backend"'), "Backend systems filter is required");
+assert.ok(js.includes('category: ["ai", "backend"]'), "Twiggy Genie must appear in both Applied AI and Backend filters");
+assert.ok(js.includes('category: ["product", "backend"]'), "Unipay must appear in both Product engineering and Backend filters");
 assert.ok(html.includes("ramaravind21135@gmail.com"), "Contact email missing");
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
