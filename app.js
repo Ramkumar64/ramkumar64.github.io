@@ -369,7 +369,7 @@ if ("IntersectionObserver" in window) {
       }
     });
   }, {rootMargin:"-35% 0px -55% 0px"});
-  ["work","capabilities","journey","contact"].forEach(id => {
+  ["work","lab","capabilities","journey","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });
