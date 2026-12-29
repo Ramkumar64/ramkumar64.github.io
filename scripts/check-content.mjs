@@ -33,6 +33,7 @@ assert.ok(js.includes("Ingredient metadata") && js.includes("Allergen policy") &
 assert.ok(html.includes("contact-channel-icon") && html.includes("contact-icon-linkedin") && html.includes("contact-icon-github"), "Contact channel icons are required");
 assert.ok(css.includes(".contact-channel-email") && css.includes(".contact-channel-text strong"), "High-contrast contact cards are required");
 assert.ok(html.includes('href="#lab"'), "Policy lab must be reachable from navigation");
+assert.ok(html.includes("styles.css?v=20261229-3") && html.includes("app.js?v=20261229-3"), "Versioned assets are required to avoid stale browser cache");
 
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
