@@ -37,3 +37,9 @@ assert.ok(html.includes("styles.css?v=20261229-3") && html.includes("app.js?v=20
 
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
+
+assert.ok(html.includes('theme-color" content="#080d17"'), "Futuristic dark browser theme color is required");
+assert.ok(html.includes("styles.css?v=20261230-4") && html.includes("app.js?v=20261230-4"), "V3 theme assets must use fresh cache keys");
+assert.ok(css.includes("--paper:#080d17") && css.includes("--orange:#9b87ff"), "Midnight/electric visual system is required");
+assert.ok(css.includes("filter:blur(9px)") && css.includes("translate3d(0,52px,0)"), "Cinematic sliding scroll reveals are required");
+assert.ok(css.includes("background:linear-gradient(145deg,rgba(20,32,51,.98)"), "Project cards must use the dark glass visual system");
