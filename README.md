@@ -1,51 +1,34 @@
-# Portfolio — Ramkumar R
+# Ramkumar R. — Developer Portfolio
 
-> AI & Data Science Graduate · MIT Anna University · Available Immediately
+A responsive, engineering-focused portfolio built as a lightweight static site for GitHub Pages. The redesign is centered on verified project work, system architecture, technical decisions, evidence and limitations rather than arbitrary skill meters.
 
-**Live:** https://ramkumar64.github.io
+## Run locally
 
----
+No build tool or package installation is required.
 
-## Who I am
+- Open `index.html` directly, or
+- Run `python -m http.server 8000` from this directory and visit `http://localhost:8000`.
 
-I am a 2026 B.Tech graduate in Artificial Intelligence and Data Science from
-Madras Institute of Technology, Anna University, Chennai.
+## Files
 
-I build LLM pipelines, distributed systems, and computer vision applications —
-solutions that work in production, not just in notebooks.
+- `index.html` — semantic page structure and metadata.
+- `styles.css` — design system, responsive layouts, animations and reduced-motion support.
+- `app.js` — project case-study data, filters, accessible dialog, terminal interactions and progressive enhancements.
+- `favicon.svg` — portfolio mark.
 
-I completed an AI/ML engineering internship at EDGEMATRIX Inc., where I reduced
-inference latency by 20% and cut dataset preparation time by 40%.
+## Project content policy
 
-I am NVIDIA DLI certified and immediately available for SWE, AI/ML, and
-full-stack roles.
+Project write-ups are based on the public repository documentation and inspected source files. Claims are intentionally bounded:
 
----
+- Twiggy Genie: production MCP smoke coverage is documented; the official LLM intent evaluation is not claimed as complete.
+- Unipay: deposits, withdrawals and exchange rates are simulated, not connected to real banks or payment providers.
+- Crowd Surge: research prototype, not a validated life-safety system; source videos and trained weights are not committed.
+- Customer Support Intelligence: uses synthetic support data and lightweight TF-IDF retrieval, not a production vector database.
+- PharmaCart: the public repository snapshot is primarily the frontend; no complete standalone backend is claimed.
+- Wine Prediction API: the public repository does not include the serialized model/scaler artifacts referenced by the Flask app.
 
-## Projects
+The public GitHub repository links on each case study are the source of truth. Please review every date, role description and achievement before publishing.
 
-| Project | Stack | What it does |
-|---|---|---|
-| **Unipay** | TypeScript, PostgreSQL, Node.js | Distributed multi-currency payment system with ACID transactions and row-level locking |
-| **Crowd Surge** | Python, YOLOv8, SWIN Transformer, Bi-LSTM | Real-time crowd risk prediction system with autonomous alerting |
-| **Video Captioning** | PyTorch, ViT, GPT Decoder, Claude API | LLM-powered video captioning pipeline with a GAN-based adversarial evaluation harness |
-| **Glaucoma Prediction** | EfficientNet-B0, Grad-CAM | B.Tech thesis project in medical imaging with interpretability and diagnosis support |
-| **Chess Engine** | Python, Java, C++ | Minimax and alpha-beta pruning engine with voice interaction support |
+## Deployment
 
----
-
-## Stack
-
-Python · TypeScript · Java · C++ · React · Node.js · PostgreSQL · MongoDB ·
-PyTorch · TensorFlow · Docker · Git
-
----
-
-## Contact
-
-| Field | Details |
-|---|---|
-| Email | ramaravind21135@gmail.com |
-| LinkedIn | https://www.linkedin.com/in/ram-kumar-r-01951636a |
-| GitHub | https://github.com/Ramkumar64 |
-| Location | Chennai · Open to Bangalore, Hyderabad, and remote roles |
+The current GitHub Pages site is served from the repository's production branch. Develop and review this redesign on `portfolio-rebuild`; do not merge it into `main` until it has been tested and approved. After merge, verify the live URL and all outbound links.

@@ -1,0 +1,9 @@
+{
+  "name": "ramkumar-developer-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-content.mjs"
+  }
+}
