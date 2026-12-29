@@ -1,211 +1,444 @@
-const projects = [
+const featuredProjects = [
   {
-    id:"twiggy-genie", number:"01", title:"Twiggy Genie", eyebrow:"AGENTIC COMMERCE · MCP", category:"AI systems", visual:"agent", featured:true,
-    summary:"A food-ordering agent where language models interpret intent, while deterministic policy and database transactions decide what is allowed.",
-    story:"Twiggy Genie connects a browser-based agent and external MCP-capable assistants to one commerce backend. The interesting engineering problem is not getting a model to call tools; it is making sure a model cannot bypass user constraints or silently authorize a purchase.",
-    problem:"Natural-language interfaces are flexible, but food restrictions, budgets, availability and purchase confirmation must remain enforceable even when an assistant misunderstands a request or receives hostile input.",
-    architecture:["Browser Genie streams tool activity through a server-side agent route.","External assistants connect through an authenticated Streamable HTTP MCP endpoint.","Both interfaces reuse shared catalog and order services.","A deterministic order contract checks the complete cart before add, preview and placement.","PostgreSQL validates the fresh confirmation and creates the order atomically."],
-    decisions:["The model can discover, inspect menus, update a cart and request a preview; it is not given a model-callable place-order tool.","Saved and requested diet rules are combined conservatively; allergens are unioned and unknown food metadata fails closed.","MCP bearer values are random, stored only as SHA-256 hashes, and checked for expiry and revocation.","A short-lived, single-use confirmation is bound to the user, cart version, price, rules, profile, delivery location and ETA.","Restaurant descriptions are excluded from model-facing data to reduce prompt-injection exposure."],
-    verification:["68 deterministic tests passed for the documented application-code release.","Production MCP smoke testing exercised all eight required tools, the order lifecycle and cross-user isolation.","GitHub Actions, lint and production build passed for the recorded release."],
-    limits:["The official 25–40 intent LLM evaluation has not yet been run; no agent-evaluation score is claimed.","ETA is a straight-line-distance heuristic, not live traffic routing.","Order progression is a deterministic simulator, not a courier integration."],
-    stack:["Next.js","React","TypeScript","Supabase","PostgreSQL","MCP","Zod","OpenAI API","SSE"],
-    repo:"https://github.com/Ramkumar64/Twiggy-genie", live:"https://twiggy-food-agent.vercel.app", metric:"8 / 8", metricLabel:"MCP tools exercised in production smoke test"
+    id: "twiggy-genie",
+    number: "01",
+    title: "Twiggy Genie",
+    category: "ai",
+    categoryLabel: "APPLIED AI / AGENTIC COMMERCE",
+    summary: "An AI food-ordering experience with one important rule: the model can help decide what you want, but code decides what can actually be ordered.",
+    tags: ["Next.js", "TypeScript", "MCP", "Supabase", "PostgreSQL"],
+    intro: "Twiggy Genie connects a browser-based AI agent and external MCP-capable assistants to a shared food-commerce backend. The hard part is not getting a model to call tools — it is ensuring that a model cannot quietly bypass a user's restrictions or purchase something without clear approval.",
+    challenge: "Natural-language interfaces are flexible. Food restrictions, allergens, budgets, availability and purchase confirmation must not be. Those rules need to hold even when a model misunderstands a request or encounters hostile content.",
+    build: [
+      "Built a browser agent that streams its tool activity and keeps the cart visible while the conversation progresses.",
+      "Exposed the same commerce services through an authenticated Streamable HTTP MCP server for external assistants.",
+      "Implemented the order lifecycle: restaurant discovery, menus, cart updates, preview, placement, tracking and cancellation.",
+      "Kept the order contract shared between the web agent and MCP interface so both paths enforce the same rules."
+    ],
+    decisions: [
+      "A single deterministic checkOrder(user, cart, rules) function checks diet, allergens, budget and ETA at important transitions.",
+      "The model can search, inspect menus, update a cart and request a preview; final placement requires a separate, explicit confirmation path.",
+      "MCP bearer tokens are random and stored as SHA-256 hashes, with expiry and revocation checks.",
+      "A short-lived, single-use confirmation is bound to the user, cart version, price, rules, profile, delivery location and ETA.",
+      "Restaurant descriptions are excluded from model-facing data to reduce prompt-injection exposure."
+    ],
+    proof: [
+      "68 deterministic application tests passed in the documented test run.",
+      "Production MCP smoke testing exercised all 8 required tools, the order lifecycle and cross-user isolation.",
+      "GitHub Actions, lint and production build passed for the recorded release."
+    ],
+    limits: [
+      "The official 25–40 intent LLM evaluation has not been run; no agent-evaluation score is claimed.",
+      "ETA uses a straight-line-distance heuristic, not live traffic routing.",
+      "Order progression is simulated; it is not connected to a courier network."
+    ],
+    repo: "https://github.com/Ramkumar64/Twiggy-genie"
   },
   {
-    id:"unipay", number:"02", title:"Unipay", eyebrow:"FINTECH SIMULATION · TRANSACTION SYSTEMS", category:"Backend", visual:"ledger", featured:true,
-    summary:"A multi-currency wallet and payment simulation built around atomic PostgreSQL operations, idempotency and an auditable ledger.",
-    story:"Unipay explores backend guarantees that matter when balances can change concurrently. Rather than trusting a sequence of frontend checks, financial mutations are centralized in a PostgreSQL RPC and executed inside a transaction.",
-    problem:"Concurrent requests, retries and partial failures can produce duplicate transfers or inconsistent balances unless the write path has an explicit consistency and authorization model.",
-    architecture:["React and TanStack routes collect wallet and transfer operations.","Supabase Auth establishes the user identity and session.","A service layer invokes the process_transaction PostgreSQL RPC.","The RPC locks affected wallet rows and validates PIN, limits, recipient and idempotency.","Wallet mutations and append-only debit/credit ledger entries commit atomically."],
-    decisions:["Use PostgreSQL row-level locking with FOR UPDATE to serialize conflicting wallet updates.","Require an idempotency key so retried requests do not create duplicate successful transfers.","Keep authorization, PIN attempt lockout and transaction limits in the database write path.","Record ledger entries alongside balance changes for an auditable transaction history.","Apply Row-Level Security so users only see transactions where they are sender or receiver."],
-    verification:["Repository documents negative-balance prevention, transaction caps, daily limits and PIN lockout.","The central process_transaction RPC is the single mutation path for send, deposit and withdrawal."],
-    limits:["Deposits, withdrawals and exchange rates are simulated.","The project does not connect to real banks, payment gateways or an external FX provider."],
-    stack:["React","TypeScript","TanStack Start","PostgreSQL","Supabase Auth","RLS","SQL"],
-    repo:"https://github.com/Ramkumar64/Unipay", metric:"ACID", metricLabel:"Atomic transaction write path"
+    id: "unipay",
+    number: "02",
+    title: "Unipay",
+    category: "product",
+    categoryLabel: "BACKEND ENGINEERING / FINTECH SIMULATION",
+    summary: "A multi-currency wallet simulation built around atomic database transactions, idempotent transfers and an auditable ledger.",
+    tags: ["React", "TypeScript", "PostgreSQL", "Supabase", "SQL"],
+    intro: "Unipay explores the backend guarantees that matter when balances can change concurrently. Instead of trusting a chain of frontend checks, the core transaction logic lives in a PostgreSQL function and runs inside a database transaction.",
+    challenge: "Retries, concurrent requests and partial failures can create duplicate transfers or inconsistent balances unless the write path has a clear consistency and authorization model.",
+    build: [
+      "Built wallet and transfer flows for a simulated multi-currency product covering USD, INR, EUR and GBP.",
+      "Centralized the send, deposit and withdrawal mutation path in a PostgreSQL RPC named process_transaction.",
+      "Recorded debit and credit ledger entries alongside wallet changes so the transaction history can be inspected."
+    ],
+    decisions: [
+      "Use PostgreSQL row-level locking with FOR UPDATE to serialize conflicting wallet updates.",
+      "Require an idempotency key so retried requests do not create duplicate successful transfers.",
+      "Keep PIN checks, attempt lockout, daily limits and transaction limits in the database write path.",
+      "Apply Row-Level Security so users can only access transactions where they are the sender or receiver.",
+      "Commit wallet changes and ledger entries atomically."
+    ],
+    proof: [
+      "The process_transaction RPC is the central write path for send, deposit and withdrawal operations.",
+      "The repository documents negative-balance prevention, transaction caps, daily limits and PIN lockout."
+    ],
+    limits: [
+      "Deposits, withdrawals and exchange rates are simulated.",
+      "The project is not connected to real banks, payment gateways or an external FX provider."
+    ],
+    repo: "https://github.com/Ramkumar64/Unipay"
   },
   {
-    id:"campaign-agent", number:"03", title:"Campaign Budget Optimization Agent", eyebrow:"DECISION INTELLIGENCE · HACKATHON", category:"Decision systems", visual:"decision", featured:true,
-    summary:"An evidence-driven decision engine that evaluates campaign performance, eligibility, spending rules and business objectives before allocating budget.",
-    story:"The system processes scored campaign requests against historical delivery and outcome evidence. Its job is to produce explainable recommendations — not simply rank ads by clicks or spend the entire budget regardless of evidence.",
-    problem:"Campaign allocation is constrained by audience and placement eligibility, approval terms, reservations, reporting cutoffs and secondary business metrics. A recommendation is useful when every decision can be traced to evidence available at decision time.",
-    architecture:["Load each request and its client brief.","Retrieve time-bounded evidence from SQLite campaign databases.","Calculate performance metrics and compare eligible ads within the requested scope.","Resolve funding limits, signed approvals and reservation constraints.","Apply the selected allocation objective and emit structured decisions with evidence references.","Validate output rows and JSON contract fields."],
-    decisions:["Separate data retrieval, eligibility, financial limits, metric calculation, allocation and rationale generation into modules.","Support cost-per-outcome, net-value and maximum-confirmed-outcomes objectives.","Treat reporting cutoffs as an evidence boundary to prevent future data leaking into past decisions.","Leave budget unallocated when eligibility, authorization or performance evidence is insufficient.","Keep historical performance as evidence, never as a guarantee of future results."],
-    verification:["500 scored requests across 30 client campaigns.","13 / 13 automated tests passed in the documented evaluation run.","500 / 500 evaluator checks passed; 37 / 37 sample regression cases matched.","Zero CSV/JSON validation errors in the recorded run."],
-    limits:["The input is a supplied synthetic marketing dataset.","Evaluation checks the decision contract and supplied evidence; it does not prove future campaign outcomes or causal lift."],
-    stack:["Python","SQLite","SQL","CSV / JSON","unittest","Git"],
-    repo:"https://github.com/Ramkumar64/campaign-budget-optimization-agent", metric:"500 / 500", metricLabel:"Evaluator checks passed in documented run"
+    id: "customer-support",
+    number: "03",
+    title: "Customer Support Intelligence",
+    category: "ai",
+    categoryLabel: "APPLIED AI / SUPPORT WORKFLOWS",
+    summary: "Two focused AI workflows combine ticket triage, local knowledge retrieval and deterministic account-health analysis.",
+    tags: ["Python", "Gemini API", "scikit-learn", "TF-IDF", "Streamlit"],
+    intro: "The platform explores two practical support workflows: classifying incoming tickets and preparing a Technical Account Manager view of account health. The model helps with language and classification; important business metrics are calculated from the data.",
+    challenge: "Support teams need useful summaries and consistent routing. A language model alone can misclassify urgency or invent account metrics when data is incomplete or contradictory.",
+    build: [
+      "Created two AI agents: one for support-ticket triage and one for account-health analysis.",
+      "Used Gemini with constrained structured output for ticket category, urgency and response drafting.",
+      "Retrieved relevant knowledge-base content locally using TF-IDF and cosine similarity.",
+      "Calculated account metrics and risk signals deterministically before generating a TAM-oriented brief."
+    ],
+    decisions: [
+      "Keep retrieval local instead of sending the entire knowledge base to the model.",
+      "Validate generated category and urgency against allowed values.",
+      "Calculate ticket counts, seat utilisation, renewal timing and satisfaction metrics in Python.",
+      "Preserve missing or contradictory source values instead of guessing."
+    ],
+    proof: [
+      "The repository includes 500 synthetic support tickets and 50 synthetic customer accounts.",
+      "A deterministic and adversarial evaluation set covers 14 cases across triage and account-health calculations."
+    ],
+    limits: [
+      "The data is synthetic, not production customer information.",
+      "The LLM workflow needs Gemini API access and can be affected by service quotas.",
+      "The knowledge-base retriever is lightweight TF-IDF, not a production vector database."
+    ],
+    repo: "https://github.com/Ramkumar64/Customer-Support-Intelligence-Platform"
   },
   {
-    id:"customer-support", number:"04", title:"Customer Support Intelligence Platform", eyebrow:"LLM WORKFLOWS · RETRIEVAL · DECISION SUPPORT", category:"AI systems", visual:"support", featured:true,
-    summary:"Two support workflows combine local knowledge retrieval and language reasoning with deterministic account-health calculations.",
-    story:"The platform supports ticket triage and Technical Account Manager account-health analysis. Retrieval and business metrics stay grounded in local data; the model is used for classification and language generation where it adds value.",
-    problem:"Support teams need consistent ticket routing and useful account summaries, but raw LLM outputs can misclassify urgency or invent business metrics when customer data is incomplete or contradictory.",
-    architecture:["Load synthetic ticket, account and knowledge-base data.","Classify ticket category and urgency with Gemini using constrained output.","Retrieve relevant knowledge-base documents locally using TF-IDF and cosine similarity.","Route the ticket and prepare a grounded first-response draft.","Calculate account metrics and risk signals deterministically before generating a TAM-oriented executive brief."],
-    decisions:["Use local retrieval rather than sending the entire knowledge base to the model.","Validate model output against allowed category and urgency values.","Calculate ticket counts, seat utilisation, renewal timing and satisfaction metrics in Python.","Preserve missing or contradictory source values instead of guessing.","Design evaluation cases for ambiguous tickets and conflicting account signals."],
-    verification:["The repository contains 500 synthetic tickets and 50 synthetic customer accounts.","The deterministic/adversarial evaluation covers 14 cases across triage and account-health calculations.","The executive-brief smoke check passed when Gemini API quota was available; it is separate from deterministic tests."],
-    limits:["Datasets are synthetic, not production customer records.","The LLM workflow requires Gemini API access and can be affected by quota or service availability.","The knowledge-base retriever is lightweight TF-IDF, not a production vector database."],
-    stack:["Python","Gemini API","scikit-learn","TF-IDF","Cosine similarity","Streamlit"],
-    repo:"https://github.com/Ramkumar64/Customer-Support-Intelligence-Platform", metric:"500 + 50", metricLabel:"Synthetic tickets and account records"
-  },
-  {
-    id:"crowd-surge", number:"05", title:"Crowd Surge Risk Prediction", eyebrow:"COMPUTER VISION · TEMPORAL MODELLING", category:"Computer vision", visual:"vision",
-    summary:"A research prototype combining person detection, tracking, motion features and temporal models to estimate crowd-surge risk from video.",
-    story:"The pipeline combines frame-level perception with window-level temporal context. It distinguishes activity classification from binary surge prediction and adds smoothing and consecutive-window gating to reduce alerts based on a single noisy window.",
-    problem:"Crowd behaviour unfolds over time. A frame-level person count alone cannot represent motion, density changes, directionality or the evolution of activity across a sequence.",
-    architecture:["YOLOv8 detects people in video frames.","ByteTrackLite maintains track continuity; DeepSORT is an optional alternative.","Feature extraction calculates density, occupancy, speed, direction entropy, pairwise distance and spatial distributions.","ResNet18 embeddings and motion magnitude feed a 32-frame temporal GRU activity classifier.","A separate MLP predicts binary surge risk, followed by thresholding, optional EMA smoothing and two-window gating."],
-    decisions:["Keep five-class crowd activity prediction distinct from binary surge-risk prediction.","Use temporal windows and adjacent-window delta features rather than relying on isolated frames.","Use configurable thresholds, probability smoothing and consecutive-positive gating.","Export annotated video, per-frame tracks and window-level CSV/JSONL for inspection."],
-    verification:["Repository contains end-to-end video/camera inference, temporal training alternatives and evaluation-threshold scripts.","The README documents video-level splitting and the risk of leakage in class-balanced random-window splits."],
-    limits:["Research prototype, not a validated life-safety or emergency-response system.","Source videos and trained weights are not included; reproduction requires supplying those artifacts.","Some dataset-preparation scripts retain machine-specific paths; results need independent held-out validation."],
-    stack:["Python","PyTorch","YOLOv8","OpenCV","ByteTrackLite","ResNet18","BiGRU","MLP"],
-    repo:"https://github.com/Ramkumar64/crowd-surge-risk-prediction", metric:"32 frames", metricLabel:"Temporal activity window"
-  },
-  {
-    id:"video-captioning", number:"06", title:"Real-Time Video & Audio Captioning", eyebrow:"MULTIMODAL AI · VISION + SPEECH", category:"Research", visual:"multimodal",
-    summary:"A webcam prototype that pairs visual scene captions with speech transcription and includes image-captioning model experiments.",
-    story:"The live loop captures webcam frames, generates visual descriptions using a BLIP-based helper, and periodically captures audio for Whisper transcription. A separate training script experiments with a vision-language captioner and GAN components.",
-    problem:"A video stream carries more than pixels: scene context and spoken audio can provide complementary information about what is happening.",
-    architecture:["Capture webcam frames with OpenCV.","Generate visual captions using a loaded BLIP model.","Capture short audio segments through sounddevice and apply a silence threshold.","Transcribe speech with Whisper at a fixed interval.","Combine the latest visual caption and speech transcript into an on-screen caption and timestamped log."],
-    decisions:["Keep visual captioning and audio transcription as separate inference paths, then combine their outputs.","Skip transcription on low-energy audio segments to avoid unnecessary model calls.","Use a pretrained vision-language model for caption generation and a separate experimental GAN training path."],
-    verification:["The checked-in webcam script uses OpenCV, BLIP helper functions, Whisper, sounddevice and librosa.","The repository includes Flickr8K dataset preparation and generator/discriminator training code."],
-    limits:["Experimental prototype, not a production streaming service.","Latency and caption quality depend on hardware, model checkpoints and source conditions."],
-    stack:["Python","PyTorch","BLIP","Whisper","OpenCV","Transformers","sounddevice","librosa"],
-    repo:"https://github.com/Ramkumar64/Real-time-video-captioning"
-  },
-  {
-    id:"pharmacart", number:"07", title:"PharmaCart", eyebrow:"COMMERCE APPLICATION · FRONTEND ARCHITECTURE", category:"Full stack", visual:"commerce",
-    summary:"A pharmacy storefront experience with product discovery, authentication, cart, checkout and order-management flows.",
-    story:"The public repository contains a React application organised around separate authentication, product, cart and order contexts, with routed customer journeys from browsing through checkout and order history.",
-    problem:"Commerce interfaces need consistent product, cart and order state across multiple routes, while keeping account flows and checkout interactions understandable.",
-    architecture:["React Router maps storefront, authentication, product, cart, checkout and order routes.","Auth, product, cart and order contexts own separate areas of application state.","Reusable product cards, category filters, search and pagination support catalogue discovery.","Checkout, order success, order list and order-detail routes complete the customer journey."],
-    decisions:["Separate domain state into dedicated React contexts rather than one monolithic page component.","Use reusable UI primitives for consistent form, dialog and notification behaviour.","Keep product browsing, cart state and order journeys as distinct route-level experiences."],
-    verification:["The public repository contains React/TypeScript source, route components and separate context providers.","The checked-in source snapshot is primarily the frontend application."],
-    limits:["The public source snapshot does not contain a complete standalone backend implementation.","The README's proposed API architecture is not proof of deployed payment or fulfilment integrations."],
-    stack:["React","TypeScript","Vite","React Router","Context API","Tailwind CSS"],
-    repo:"https://github.com/Ramkumar64/pharmacy-ecommerce"
-  },
-  {
-    id:"wine-api", number:"08", title:"Wine Prediction API", eyebrow:"APPLIED ML · INFERENCE API", category:"Research", visual:"model",
-    summary:"A small Flask inference API that validates thirteen wine-chemistry features, scales the input and returns a model prediction.",
-    story:"The API exposes a prediction route. It checks the required feature set, preserves the expected column order, applies a saved scaler and passes the transformed feature vector to a serialized classifier.",
-    problem:"A trained model is not useful to an application until its preprocessing assumptions and input contract are explicit at inference time.",
-    architecture:["Accept JSON on the prediction endpoint.","Validate all thirteen expected numeric feature keys.","Construct the input vector in the model's expected feature order.","Apply the saved scaler and invoke the classifier.","Return the predicted class or a structured validation/inference error."],
-    decisions:["Define an explicit feature contract before invoking the model.","Return HTTP 400 for missing inputs and a controlled error for inference failures.","Keep scaling and model inference in the API layer rather than requiring clients to reproduce preprocessing."],
-    verification:["The tracked Flask source defines a /predict endpoint and a thirteen-feature input schema."],
-    limits:["The repository snapshot does not include the serialized model and scaler artifacts referenced by app.py, so a fresh clone is not self-contained."],
-    stack:["Python","Flask","NumPy","scikit-learn","joblib"],
-    repo:"https://github.com/Ramkumar64/wine-prediction"
+    id: "crowd-surge",
+    number: "04",
+    title: "Crowd Surge Risk Prediction",
+    category: "vision",
+    categoryLabel: "COMPUTER VISION / RESEARCH PROTOTYPE",
+    summary: "A video pipeline combining person detection, tracking, motion features and temporal models to estimate crowd-surge risk.",
+    tags: ["Python", "YOLOv8", "OpenCV", "PyTorch", "BiGRU"],
+    intro: "This research prototype combines frame-level perception with temporal context. It separates crowd-activity classification from binary surge-risk prediction, using motion and density features rather than relying on a person count from one frame.",
+    challenge: "Crowd behaviour unfolds over time. A single frame cannot describe movement, density changes, directionality or how activity evolves across a sequence.",
+    build: [
+      "Used YOLOv8 for person detection and ByteTrackLite for track continuity across frames.",
+      "Extracted density, occupancy, speed, direction entropy, pairwise distance and spatial-distribution features.",
+      "Combined ResNet18 embeddings and motion features with a 32-frame temporal GRU activity classifier.",
+      "Used a separate MLP for binary surge-risk prediction, followed by thresholding and optional smoothing."
+    ],
+    decisions: [
+      "Kept five-class crowd-activity prediction distinct from binary surge-risk prediction.",
+      "Used temporal windows and adjacent-window deltas rather than isolated frames.",
+      "Added configurable thresholds, probability smoothing and consecutive-positive gating.",
+      "Exported annotated video, per-frame tracks and window-level CSV/JSONL for inspection."
+    ],
+    proof: [
+      "The repository includes video/camera inference paths, temporal training alternatives and evaluation-threshold scripts.",
+      "The project documentation identifies video-level splitting as important and warns about leakage in random-window splits."
+    ],
+    limits: [
+      "This is a research prototype, not a validated life-safety or emergency-response system.",
+      "Source videos and trained weights are not included; reproduction requires those artifacts.",
+      "The results need independent held-out validation before any real-world operational use."
+    ],
+    repo: "https://github.com/Ramkumar64/crowd-surge-risk-prediction"
   }
 ];
 
-const categoryOrder = ["All", "AI systems", "Backend", "Computer vision", "Decision systems", "Full stack", "Research"];
-const art = {
-  agent:["USER","MCP","POLICY","DB"], ledger:["AUTH","RPC","LOCK","LEDGER"], decision:["EVIDENCE","ELIGIBILITY","ALLOCATE","VALIDATE"],
-  support:["TICKET","RETRIEVE","RULES","GENAI"], vision:["VIDEO","YOLO","TRACK","TEMPORAL"], multimodal:["FRAME","BLIP","WHISPER","TEXT"],
-  commerce:["ROUTES","CONTEXT","CART","ORDERS"], model:["JSON","VALIDATE","SCALE","PREDICT"]
+const moreProjects = [
+  {number:"05",title:"Campaign Budget Optimization Agent",description:"An evidence-driven Python decision engine that applies eligibility, spend limits and business objectives before producing explainable campaign allocations.",stack:"Python · SQLite · SQL · unittest",url:"https://github.com/Ramkumar64/campaign-budget-optimization-agent"},
+  {number:"06",title:"AI Chess",description:"A pygame chess project with board rendering, legal-move validation, a player-versus-computer mode, sound effects and voice interaction.",stack:"Python · pygame · NLP",url:"https://github.com/Ramkumar64"},
+  {number:"07",title:"Real-Time Video & Audio Captioning",description:"A webcam prototype pairing BLIP-based scene descriptions with Whisper speech transcription and audio capture.",stack:"Python · BLIP · Whisper · OpenCV",url:"https://github.com/Ramkumar64/Real-time-video-captioning"},
+  {number:"08",title:"PharmaCart",description:"A React pharmacy storefront with product discovery, authentication, cart, checkout and order-management journeys.",stack:"React · TypeScript · Vite",url:"https://github.com/Ramkumar64/pharmacy-ecommerce"},
+  {number:"09",title:"Academic MLOps Pipeline",description:"An academic machine-learning workflow connected to MLflow for experiment tracking and reviewing model results in its dashboard.",stack:"Python · MLflow · Experiment tracking",url:"https://github.com/Ramkumar64"},
+  {number:"10",title:"Wine Prediction API",description:"A Flask inference API with a 13-feature input contract, preprocessing and structured prediction responses.",stack:"Python · Flask · scikit-learn",url:"https://github.com/Ramkumar64/wine-prediction"}
+];
+
+const projectVisuals = {
+  "twiggy-genie": `
+    <div class="project-art-top"><span>01 / AGENTIC COMMERCE</span><span class="art-chip">MCP · AI AGENT</span></div>
+    <div class="project-visual twiggy-layout">
+      <div class="twiggy-orbit"></div>
+      <svg class="twiggy-flow" viewBox="0 0 420 290" aria-hidden="true"><path d="M50 100 C110 20 180 30 210 142 S325 245 370 112"/><path d="M42 195 C110 275 175 240 210 142 S318 12 375 175"/></svg>
+      <div class="twiggy-center"><b>R.</b><small>GENIE / CORE</small><i></i></div>
+      <div class="twiggy-node node-a">01 / DISCOVER<b>Find a menu</b></div>
+      <div class="twiggy-node node-b">02 / VALIDATE<b>Check the rules</b></div>
+      <div class="twiggy-node node-c">03 / CONFIRM<b>Explicit approval</b></div>
+      <div class="twiggy-note">THE ORDER CONTRACT <b>·</b> ONE SHARED RULESET</div>
+    </div>`,
+  "unipay": `
+    <div class="project-art-top"><span>02 / TRANSACTION SYSTEMS</span><span class="art-chip">DATABASE FIRST</span></div>
+    <div class="project-visual">
+      <div class="unipay-window">
+        <div class="unipay-window-top"><span class="unipay-logo">unipay.</span><span class="unipay-status"><i></i> LEDGER ACTIVE</span></div>
+        <div class="unipay-balance"><small>WALLET OVERVIEW</small><strong>Multi-currency wallet</strong><div class="currency-row"><span>USD</span><span>INR</span><span>EUR</span><span>GBP</span></div></div>
+        <div class="ledger-head"><span>TRANSACTION LOG</span><span>RECENT</span></div>
+        <div class="ledger-line"><i class="ledger-dot">↗</i><div><strong>Transfer request</strong><small>Idempotency check</small></div><b>VALID</b></div>
+        <div class="ledger-line"><i class="ledger-dot">⇄</i><div><strong>Wallet row lock</strong><small>FOR UPDATE</small></div><b>LOCKED</b></div>
+        <div class="ledger-line"><i class="ledger-dot">✓</i><div><strong>Ledger commit</strong><small>Atomic write</small></div><b>POSTED</b></div>
+      </div>
+      <div class="unipay-side-tag">process_transaction( )</div>
+    </div>`,
+  "customer-support": `
+    <div class="project-art-top"><span>03 / SUPPORT INTELLIGENCE</span><span class="art-chip">2 AI WORKFLOWS</span></div>
+    <div class="project-visual">
+      <div class="support-board">
+        <div class="support-panel">
+          <div class="support-panel-top"><span>01 / TICKET TRIAGE</span><i></i></div>
+          <div class="support-ticket"><small>SUPPORT REQUEST / #TK-204</small><strong>Unable to access my workspace</strong><p>Customer reports a sign-in issue after a recent account change.</p><span class="support-pill">CATEGORY · ACCESS</span></div>
+          <div class="support-ticket"><small>LOCAL RETRIEVAL</small><strong>Knowledge match ready</strong><p>Relevant help content is retrieved before drafting a reply.</p></div>
+        </div>
+        <div class="support-panel">
+          <div class="support-panel-top"><span>02 / ACCOUNT HEALTH</span><i></i></div>
+          <div class="health-number">TAM</div><div class="health-caption">ACCOUNT SUMMARY</div>
+          <div class="health-bar"><span></span></div>
+          <div class="health-metrics"><span>USAGE</span><span>RENEWAL</span><span>RISK</span></div>
+          <div class="support-ticket"><small>DETERMINISTIC METRICS</small><strong>Evidence first</strong><p>Business measures are calculated before the summary is written.</p></div>
+        </div>
+      </div>
+      <div class="support-tag">500 SYNTHETIC TICKETS / 50 ACCOUNTS</div>
+    </div>`,
+  "crowd-surge": `
+    <div class="project-art-top"><span>04 / VIDEO ANALYTICS</span><span class="art-chip">RESEARCH PROTOTYPE</span></div>
+    <div class="project-visual">
+      <div class="crowd-frame">
+        <div class="crowd-top-label"><span>FRAME WINDOW / 032</span><span>TRACKING ACTIVE</span></div>
+        <div class="crowd-grid">${Array.from({length:24},(_,i)=>`<i class="person-dot" style="--person:${i}"></i>`).join("")}</div>
+        <div class="detect-box detect-a"></div><div class="detect-box detect-b"></div><div class="detect-box detect-c"></div>
+        <div class="crowd-vector"></div><div class="crowd-scan"></div>
+        <div class="crowd-readout">YOLOv8 <b>·</b> TRACKS <b>·</b> TEMPORAL MODEL</div>
+      </div>
+    </div>`
 };
-const $ = (selector, root=document) => root.querySelector(selector);
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
-function projectCard(project, index) {
-  const chips = art[project.visual] || art.agent;
-  return `<article class="project-card" style="animation-delay:${index * 45}ms">
-    <div class="project-art"><span class="art-number">${project.number} / ${escapeHTML(project.category.toUpperCase())}</span><div class="art-flow">${chips.map((chip, i) => `<span class="art-chip ${i === 1 ? "blue" : i === 2 ? "dim" : ""}">${chip}</span>${i < chips.length - 1 ? '<span class="art-arrow">→</span>' : ""}`).join("")}</div></div>
-    <div class="project-content"><div class="project-meta"><b>${escapeHTML(project.eyebrow)}</b><span>CASE STUDY ${project.number}</span></div><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.summary)}</p>
-    ${project.metric ? `<div class="project-evidence"><strong>${escapeHTML(project.metric)}</strong><span>${escapeHTML(project.metricLabel)}</span></div>` : ""}
-    <div class="project-tags">${project.stack.slice(0, 5).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div></div>
-    <button class="project-open" type="button" data-project="${project.id}"><span>Explore engineering case study</span><span>↗</span></button></article>`;
+const projectsGrid = document.getElementById("projectsGrid");
+const moreWorkList = document.getElementById("moreWorkList");
+const caseDialog = document.getElementById("caseDialog");
+const caseDialogInner = document.getElementById("caseDialogInner");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function projectCard(project) {
+  return `
+    <article class="project-card reveal-up" data-category="${project.category}" data-project-card="${project.id}">
+      <div class="project-art art-${project.id}">${projectVisuals[project.id]}</div>
+      <div class="project-card-content">
+        <div class="project-meta"><span>${project.categoryLabel}</span><span>CASE ${project.number}</span></div>
+        <div class="project-title-row"><h3>${project.title}</h3><button class="project-open" type="button" data-open-project="${project.id}" aria-label="Read the ${project.title} case study">↗</button></div>
+        <p class="project-summary">${project.summary}</p>
+        <div class="project-card-footer"><div class="project-stack">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div><button class="project-case-link" type="button" data-open-project="${project.id}">Read case study <span>↗</span></button></div>
+      </div>
+    </article>`;
 }
-function renderProjects(filter = "All") {
-  const selected = filter === "All" ? projects : projects.filter(project => project.category === filter);
-  $("#projectsGrid").innerHTML = selected.map(projectCard).join("");
-  $("#resultCount").textContent = `${String(selected.length).padStart(2, "0")} PROJECT${selected.length === 1 ? "" : "S"}`;
-  $("#projectsGrid").querySelectorAll("[data-project]").forEach(button => button.addEventListener("click", () => openCaseStudy(button.dataset.project)));
+
+function renderProjects() {
+  projectsGrid.innerHTML = featuredProjects.map(projectCard).join("");
+  observeReveals(projectsGrid.querySelectorAll(".reveal-up"));
+  bindProjectTilt();
 }
-function listBlock(title, items) {
-  return `<section class="dialog-block"><h3>${title}</h3><ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul></section>`;
+
+function renderMoreWork() {
+  moreWorkList.innerHTML = moreProjects.map(project => `
+    <a class="more-work-item reveal-up" href="${project.url}" target="_blank" rel="noreferrer">
+      <span class="more-work-number">${project.number}</span>
+      <span class="more-work-title">${project.title}</span>
+      <span class="more-work-description">${project.description}<br><small>${project.stack}</small></span>
+      <span class="more-work-arrow" aria-hidden="true">↗</span>
+    </a>`).join("");
+  observeReveals(moreWorkList.querySelectorAll(".reveal-up"));
 }
+
+function caseSection(number, title, content) {
+  return `<section class="case-section"><div class="case-section-heading"><span>${number}</span><h3>${title}</h3></div>${Array.isArray(content) ? `<ul class="case-list">${content.map(item => `<li>${item}</li>`).join("")}</ul>` : `<p>${content}</p>`}</section>`;
+}
+
 function openCaseStudy(id) {
-  const project = projects.find(item => item.id === id);
+  const project = featuredProjects.find(item => item.id === id);
   if (!project) return;
-  $("#caseBody").innerHTML = `<div class="dialog-eyebrow">ENGINEERING CASE STUDY / ${project.number} · ${escapeHTML(project.eyebrow)}</div>
-    <h2 id="caseTitle">${escapeHTML(project.title)}</h2><p class="dialog-summary">${escapeHTML(project.story)}</p>
-    <section class="dialog-block"><h3>01 / Problem space</h3><p>${escapeHTML(project.problem)}</p></section>
-    ${listBlock("02 / System architecture", project.architecture)}
-    ${listBlock("03 / Engineering decisions", project.decisions)}
-    ${listBlock("04 / Verification evidence", project.verification)}
-    ${listBlock("05 / Boundaries & limitations", project.limits)}
-    <section class="dialog-block"><h3>Technology footprint</h3><div class="project-tags">${project.stack.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div></section>
-    <div class="dialog-links"><a href="${project.repo}" target="_blank" rel="noreferrer">Open source repository ↗</a>${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">Open live application ↗</a>` : ""}</div>`;
-  $("#caseDialog").showModal();
+  caseDialogInner.innerHTML = `
+    <div class="case-dialog-head"><span class="case-dialog-label">PROJECT CASE STUDY / ${project.number}</span><button class="case-close" type="button" data-close-case aria-label="Close case study">×</button></div>
+    <header class="case-hero"><h2 id="caseTitle">${project.title}</h2><p>${project.intro}</p><div class="case-meta-row">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div></header>
+    ${caseSection("01", "The problem", project.challenge)}
+    ${caseSection("02", "What I built", project.build)}
+    ${caseSection("03", "Engineering decisions", project.decisions)}
+    ${caseSection("04", "Verification & evidence", project.proof)}
+    <section class="case-section"><div class="case-section-heading"><span>05</span><h3>Scope & limitations</h3></div><div class="case-limit-note">${project.limits.join(" ")}</div></section>
+    <div class="case-links"><a href="${project.repo}" target="_blank" rel="noreferrer">View source on GitHub <span>↗</span></a></div>`;
+  if (!caseDialog.open) caseDialog.showModal();
+  document.body.classList.add("dialog-open");
+  caseDialog.scrollTop = 0;
+  caseDialogInner.querySelector(".case-close")?.focus();
 }
 
-$("#projectFilters").addEventListener("click", event => {
-  const button = event.target.closest("[data-filter]");
-  if (!button) return;
-  $("#projectFilters").querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
-  renderProjects(button.dataset.filter);
-});
-$("#caseDialog").addEventListener("click", event => {
-  if (event.target === $("#caseDialog")) $("#caseDialog").close();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && $("#caseDialog").open) $("#caseDialog").close();
-});
+function closeCaseStudy() {
+  if (caseDialog.open) caseDialog.close();
+  document.body.classList.remove("dialog-open");
+}
 
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+document.addEventListener("click", event => {
+  const opener = event.target.closest("[data-open-project]");
+  if (opener) openCaseStudy(opener.dataset.openProject);
+  if (event.target.closest("[data-close-case]")) closeCaseStudy();
+});
+caseDialog.addEventListener("click", event => {
+  if (event.target === caseDialog) closeCaseStudy();
+});
+caseDialog.addEventListener("close", () => document.body.classList.remove("dialog-open"));
+
+const filterButtons = [...document.querySelectorAll(".filter-button")];
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    projectsGrid.querySelectorAll("[data-project-card]").forEach((card, index) => {
+      const show = filter === "all" || card.dataset.category === filter;
+      if (show) {
+        card.classList.remove("is-filtered");
+        card.classList.remove("is-entering");
+        requestAnimationFrame(() => card.classList.add("is-entering"));
+      } else {
+        card.classList.add("is-filtered");
+        card.classList.remove("is-entering");
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-} else {
-  document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+  });
+});
+
+function observeReveals(elements = document.querySelectorAll(".reveal-up,.reveal-scale")) {
+  if (!("IntersectionObserver" in window) || reducedMotion) {
+    elements.forEach(element => element.classList.add("is-visible"));
+    return;
+  }
+  if (!window.revealObserver) {
+    window.revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          window.revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px -35px 0px"});
+  }
+  elements.forEach(element => {
+    const delay = Number(element.dataset.delay || 0);
+    element.style.setProperty("--delay", `${delay}ms`);
+    window.revealObserver.observe(element);
+  });
 }
 
-const topbar = $("#topbar");
-function updateScroll() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  $("#readingProgress").style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
-  topbar.classList.toggle("scrolled", window.scrollY > 24);
+function bindProjectTilt() {
+  if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  projectsGrid.querySelectorAll(".project-card").forEach(card => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = "true";
+    card.addEventListener("pointermove", event => {
+      if (card.classList.contains("is-filtered")) return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      card.style.transform = `perspective(1000px) rotateX(${(0.5-y)*2.6}deg) rotateY(${(x-0.5)*2.8}deg) translateY(-3px)`;
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
 }
-window.addEventListener("scroll", updateScroll, { passive: true });
-updateScroll();
 
-$("#themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("light");
-  const light = document.body.classList.contains("light");
-  $("#themeToggle").setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
-  $("meta[name='theme-color']").content = light ? "#eef2ed" : "#080d12";
-});
-$("#menuToggle").addEventListener("click", () => {
-  const isOpen = $("#navLinks").classList.toggle("open");
-  $("#menuToggle").setAttribute("aria-expanded", String(isOpen));
-  $("#menuToggle").setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-});
-document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
-  $("#navLinks").classList.remove("open");
-  $("#menuToggle").setAttribute("aria-expanded", "false");
-}));
+// Mobile menu and navigation state.
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+function setMobileMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  mobileNav.classList.toggle("is-open", open);
+  mobileNav.setAttribute("aria-hidden", String(!open));
+  document.body.classList.toggle("menu-open", open);
+}
+menuToggle.addEventListener("click", () => setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMobileMenu(false)));
+window.addEventListener("keydown", event => { if (event.key === "Escape") setMobileMenu(false); });
 
-$("#terminalForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const input = $("#terminalInput");
-  const output = $("#terminalOutput");
-  const command = input.value.trim().toLowerCase();
-  input.value = "";
-  const commands = {
-    help: "Commands: about · projects · stack · contact · clear",
-    about: "I build backend systems, applied AI workflows and computer-vision prototypes.",
-    projects: "Eight case studies are available below. Use the project filters to explore them.",
-    stack: "Python · TypeScript · React · Node.js · PostgreSQL · PyTorch · MCP · Docker",
-    contact: "Email: ramaravind21135@gmail.com"
-  };
-  output.textContent = command === "clear" ? "Console cleared. Type help to see commands." : (commands[command] || "Command not found. Type help for available commands.");
-});
+const header = document.getElementById("siteHeader");
+const progressBar = document.getElementById("scrollProgress");
+function updateScrollState() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
+  header.classList.toggle("is-scrolled", window.scrollY > 22);
+}
+window.addEventListener("scroll", updateScrollState, {passive:true});
+updateScrollState();
 
-$("#year").textContent = new Date().getFullYear();
+const sectionLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"]')];
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sectionLinks.forEach(link => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+      }
+    });
+  }, {rootMargin:"-35% 0px -55% 0px"});
+  ["work","capabilities","journey","contact"].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+  });
+}
+
+// Cursor spotlight and magnetic links add a little depth without taking over the page.
+const cursorGlow = document.getElementById("cursorGlow");
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  window.addEventListener("pointermove", event => {
+    cursorGlow.style.left = `${event.clientX}px`;
+    cursorGlow.style.top = `${event.clientY}px`;
+    cursorGlow.classList.add("is-active");
+  }, {passive:true});
+  document.querySelectorAll(".magnetic").forEach(element => {
+    element.addEventListener("pointermove", event => {
+      const rect = element.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width/2);
+      const dy = event.clientY - (rect.top + rect.height/2);
+      element.style.transform = `translate(${dx*.07}px,${dy*.09}px)`;
+    });
+    element.addEventListener("pointerleave", () => { element.style.transform = ""; });
+  });
+}
+
+// Lightweight, interactive canvas field. It pauses when the tab is hidden and
+// respects the visitor's reduced-motion preference.
+function initHeroCanvas() {
+  const canvas = document.getElementById("heroCanvas");
+  const ctx = canvas.getContext("2d", {alpha:true});
+  if (!ctx || reducedMotion) return;
+  let width = 0, height = 0, dpr = 1, frame = 0, animationId = 0;
+  const pointer = {x:-1000,y:-1000};
+  const particles = [];
+  const countForWidth = () => Math.min(58, Math.max(24, Math.floor(width / 23)));
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = rect.width; height = rect.height; dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particles.length = 0;
+    for(let i=0;i<countForWidth();i++) particles.push({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.5+.45,phase:Math.random()*Math.PI*2});
+  }
+  function draw() {
+    if (document.hidden) { animationId = 0; return; }
+    ctx.clearRect(0,0,width,height);
+    frame += .006;
+    for(const p of particles){
+      p.x += p.vx + Math.sin(frame+p.phase)*.08;
+      p.y += p.vy + Math.cos(frame*.8+p.phase)*.06;
+      if(p.x < -10)p.x=width+10;if(p.x>width+10)p.x=-10;
+      if(p.y < -10)p.y=height+10;if(p.y>height+10)p.y=-10;
+      const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+      if(dist<125){p.x += dx/(dist||1)*.22;p.y += dy/(dist||1)*.22;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(111,96,158,.38)";ctx.fill();
+    }
+    for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+      const a=particles[i],b=particles[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<112){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(103,99,123,${(1-d/112)*.15})`;ctx.lineWidth=.7;ctx.stroke();}
+    }
+    animationId=requestAnimationFrame(draw);
+  }
+  canvas.addEventListener("pointermove",event=>{const r=canvas.getBoundingClientRect();pointer.x=event.clientX-r.left;pointer.y=event.clientY-r.top;},{passive:true});
+  canvas.addEventListener("pointerleave",()=>{pointer.x=-1000;pointer.y=-1000;});
+  window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!animationId)draw();});
+  resize();draw();
+}
+
 renderProjects();
+renderMoreWork();
+observeReveals();
+initHeroCanvas();
+document.getElementById("currentYear").textContent = new Date().getFullYear();

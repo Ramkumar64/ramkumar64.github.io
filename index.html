@@ -3,125 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d12">
-  <meta name="description" content="Ramkumar R. — software engineer building dependable backend systems, applied AI applications and computer-vision pipelines.">
+  <meta name="theme-color" content="#f4efe7">
+  <meta name="description" content="Ramkumar R. builds thoughtful software across backend engineering, reliable product systems and applied AI.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ramkumar R. — Software & AI Engineer">
-  <meta property="og:description" content="Engineering reliable systems, from transactional backends to AI agents and computer vision.">
+  <meta property="og:title" content="Ramkumar R. — Software Engineer & AI Builder">
+  <meta property="og:description" content="Backend systems, applied AI and software built for the real world.">
   <meta property="og:url" content="https://ramkumar64.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <title>Ramkumar R. — Software & AI Engineer</title>
+  <title>Ramkumar R. — Software Engineer & AI Builder</title>
 </head>
 <body>
-  <div class="reading-progress"><span id="readingProgress"></span></div>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="topbar" id="topbar">
-    <a class="identity" href="#home" aria-label="Ramkumar home"><span class="identity-mark">R<span>.</span></span><span class="identity-name">RAMKUMAR <i>/</i> ENGINEER</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-      <a href="#work">Work</a><a href="#thinking">Approach</a><a href="#toolkit">Toolkit</a><a href="#experience">Journey</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="site-noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Ramkumar R. — back to top">
+      <span class="brand-mark">R<span>.</span></span>
+      <span class="brand-copy"><strong>RAMKUMAR R.</strong><small>SOFTWARE ENGINEER</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#capabilities">What I do</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="topbar-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span class="theme-sun">☼</span></button>
-      <a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
+    <a class="header-cta magnetic" href="mailto:ramaravind21135@gmail.com">Let's talk <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEERING <b>·</b> APPLIED AI <b>·</b> CHENNAI, INDIA</p>
-        <p class="hero-intro">I build systems that <em>hold up.</em></p>
-        <h1>Engineering<br><span>beyond the</span><br>happy path<span class="accent-dot">.</span></h1>
-        <p class="hero-description">I'm <strong>Ramkumar R.</strong> — a software and AI engineer interested in the hard parts of useful products: reliable APIs, data boundaries, transaction safety, agentic workflows and systems that behave predictably when things go wrong.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#work">Explore selected work <span>↘</span></a><a class="button button-outline" href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a></div>
-        <div class="hero-meta"><span>CURRENT FOCUS</span><b>Backend engineering</b><i>·</i><b>Applied AI</b><i>·</i><b>Full-stack systems</b></div>
-      </div>
-      <div class="hero-console reveal" aria-label="Interactive engineering console">
-        <div class="console-heading"><span><i></i> ENGINEERING CONSOLE</span><span>SESSION_026</span></div>
-        <div class="orbit-stage">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-          <div class="orbit-center"><strong>R<span>.</span></strong><small>BUILD / THINK / SHIP</small></div>
-          <span class="orbit-label label-api">API</span><span class="orbit-label label-ai">AI</span><span class="orbit-label label-db">DB</span><span class="orbit-label label-sec">SEC</span>
-          <span class="crosshair crosshair-one"></span><span class="crosshair crosshair-two"></span>
-        </div>
-        <div class="terminal">
-          <div class="terminal-bar"><span class="terminal-dots"><i></i><i></i><i></i></span><span>ramkumar@portfolio ~</span><span>zsh</span></div>
-          <div class="terminal-content"><p><b>➜</b> <i>~/engineering</i> whoami</p><p class="terminal-result">software engineer · AI systems builder</p><p><b>➜</b> <i>~/engineering</i> cat principles.txt</p><p class="terminal-result">deterministic core &gt; clever prompt<br>explicit contracts &gt; assumptions<br>tests &gt; confidence</p>
-            <form id="terminalForm"><label for="terminalInput"><b>➜</b> <i>~</i></label><input id="terminalInput" placeholder="try: help" autocomplete="off" spellcheck="false"><button aria-label="Run command">↵</button></form><p class="terminal-output" id="terminalOutput" aria-live="polite">Type <code>help</code> to explore.</p>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#work">Selected work <span>01</span></a>
+    <a href="#capabilities">What I do <span>02</span></a>
+    <a href="#journey">My journey <span>03</span></a>
+    <a href="#contact">Contact <span>04</span></a>
+    <p>SOFTWARE ENGINEERING · APPLIED AI · CHENNAI, INDIA</p>
+  </nav>
+
+  <main id="top">
+    <section class="hero-section">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-layout page-wrap">
+        <div class="hero-copy">
+          <div class="hero-kicker reveal-up"><span class="availability-dot"></span> SOFTWARE ENGINEER <i>×</i> APPLIED AI <i>·</i> CHENNAI, INDIA</div>
+          <p class="hero-pretitle reveal-up" data-delay="80">I turn complicated ideas into clear, dependable software.</p>
+          <h1 class="hero-title" aria-label="I build software that earns trust.">
+            <span class="title-line"><span class="title-inner">I build</span></span>
+            <span class="title-line"><span class="title-inner title-accent">software<span class="title-period">.</span></span></span>
+            <span class="title-line"><span class="title-inner">That earns</span></span>
+            <span class="title-line"><span class="title-inner title-italic">trust<span class="title-period">.</span></span></span>
+          </h1>
+          <p class="hero-description reveal-up" data-delay="220">I'm <strong>Ramkumar</strong> — a software engineer focused on backend systems and applied AI. I like making the important parts work properly: safe transactions, useful AI, clear APIs and products that behave well beyond the happy path.</p>
+          <div class="hero-actions reveal-up" data-delay="300">
+            <a class="button button-primary magnetic" href="#work"><span>Explore my work</span><b>↘</b></a>
+            <a class="button button-quiet magnetic" href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer"><span>GitHub profile</span><b>↗</b></a>
+          </div>
+          <div class="hero-proof reveal-up" data-delay="360">
+            <span>BUILDING IN</span><b>Backend engineering</b><i>·</i><b>Applied AI</b><i>·</i><b>Full-stack products</b>
           </div>
         </div>
-        <div class="console-caption"><span>FIG. 01</span> A systems-first way of thinking.</div>
+
+        <div class="hero-art-wrap reveal-scale" data-delay="160" aria-label="An animated illustration of connected software systems">
+          <div class="hero-art-orbit orbit-outer"></div>
+          <div class="hero-art-orbit orbit-mid"></div>
+          <div class="hero-art-orbit orbit-inner"></div>
+          <div class="hero-art-cross cross-a"></div><div class="hero-art-cross cross-b"></div>
+          <div class="hero-art-core">
+            <div class="core-topline"><span>R / SYSTEMS</span><span>001—∞</span></div>
+            <div class="core-glyph"><span>R</span><i></i></div>
+            <div class="core-bottomline"><span>THINK</span><b>BUILD</b><span>REFINE</span></div>
+          </div>
+          <div class="art-float float-policy"><span class="float-icon">✓</span><span><small>POLICY CHECK</small><strong>Rules stay in code</strong></span><i class="float-live"></i></div>
+          <div class="art-float float-api"><span class="float-icon">⌘</span><span><small>BACKEND</small><strong>One clear contract</strong></span></div>
+          <div class="art-float float-model"><span class="float-icon">✳</span><span><small>APPLIED AI</small><strong>Useful by design</strong></span></div>
+          <div class="art-coordinate coordinate-a">13°04' N<br>80°16' E</div>
+          <div class="art-coordinate coordinate-b">SYSTEMS<br>IN MOTION</div>
+          <div class="art-stamp">DESIGN<br>× ENGINEERING</div>
+        </div>
       </div>
-      <a class="scroll-cue" href="#thinking"><span>SCROLL TO EXPLORE</span><i></i></a>
-    </section>
-
-    <section class="signal-bar" aria-label="Engineering focus areas">
-      <div><span>01</span><strong>Reliable backends</strong><small>Transactions · APIs · Data integrity</small></div>
-      <div><span>02</span><strong>Applied intelligence</strong><small>Agents · Retrieval · Computer vision</small></div>
-      <div><span>03</span><strong>Engineering discipline</strong><small>Testing · Guardrails · Traceability</small></div>
-    </section>
-
-    <section class="section wrap" id="thinking">
-      <div class="section-heading reveal"><div><p class="eyebrow section-index">01 / HOW I THINK</p><h2>Good engineering is<br><span>what happens underneath.</span></h2></div><p class="section-note">I care about the implementation details that make software dependable — not only the screen a user sees.</p></div>
-      <div class="principles-grid">
-        <article class="principle-card reveal"><span class="principle-number">P / 01</span><div class="principle-symbol">⌘</div><h3>Make the core<br>deterministic.</h3><p>Use models for interpretation and assistance. Keep money, permissions, safety constraints and business rules in code and the database.</p><small>POLICY · VALIDATION · INVARIANTS</small></article>
-        <article class="principle-card reveal"><span class="principle-number">P / 02</span><div class="principle-symbol">⛓</div><h3>Design for<br>failure states.</h3><p>Retries, duplicate requests, stale state, incomplete data and concurrent writes are normal engineering conditions — not edge cases to ignore.</p><small>IDEMPOTENCY · LOCKING · RECOVERY</small></article>
-        <article class="principle-card reveal"><span class="principle-number">P / 03</span><div class="principle-symbol">◎</div><h3>Prove the<br>behaviour.</h3><p>Prefer explicit contracts, focused tests, reproducible evaluation and honest limitations over unsupported claims or vanity metrics.</p><small>TESTS · EVALUATION · EVIDENCE</small></article>
+      <div class="hero-bottom page-wrap">
+        <span class="hero-bottom-note"><i></i> SCROLL TO EXPLORE</span>
+        <span class="hero-bottom-line"></span>
+        <span class="hero-bottom-index">01 / 04</span>
       </div>
-      <div class="approach-note reveal"><span>↳</span><p><strong>My engineering bias:</strong> build the smallest understandable system that enforces the important guarantees, then make it easier to inspect, test and evolve.</p></div>
     </section>
 
-    <section class="section work-section" id="work">
-      <div class="wrap">
-        <div class="section-heading reveal"><div><p class="eyebrow section-index">02 / SELECTED WORK</p><h2>Projects with<br><span>something to explain.</span></h2></div><p class="section-note">Not just what I built — the architecture, trade-offs, constraints and verification behind it.</p></div>
-        <div class="work-toolbar reveal"><div class="filters" id="projectFilters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="All">All work <i>08</i></button><button class="filter" data-filter="AI systems">AI systems</button><button class="filter" data-filter="Backend">Backend</button><button class="filter" data-filter="Computer vision">Computer vision</button><button class="filter" data-filter="Decision systems">Decision systems</button><button class="filter" data-filter="Full stack">Full stack</button><button class="filter" data-filter="Research">Research</button></div><span class="result-count" id="resultCount">08 PROJECTS</span></div>
+    <section class="manifesto-section" aria-labelledby="manifestoTitle">
+      <div class="manifesto-inner page-wrap">
+        <div class="manifesto-topline reveal-up"><span>THE WAY I THINK</span><span>LESS NOISE. MORE INTENT.</span></div>
+        <h2 id="manifestoTitle" class="manifesto-title reveal-up">Good software isn't just what you see. <em>It's what never breaks.</em></h2>
+        <p class="manifesto-copy reveal-up">I care about the decisions underneath the interface — the rules, data, edge cases and feedback that make a product dependable when real people use it.</p>
+        <div class="principle-grid">
+          <article class="principle-card reveal-up"><span class="principle-number">01</span><div class="principle-symbol symbol-rules">{ }</div><h3>Make the rules explicit.</h3><p>Keep permissions, money and important business decisions in code — not buried in a prompt or left to chance.</p><span class="principle-foot">CLEAR CONTRACTS / PREDICTABLE BEHAVIOUR</span></article>
+          <article class="principle-card reveal-up" data-delay="90"><span class="principle-number">02</span><div class="principle-symbol symbol-flow">↗</div><h3>Design for the messy path.</h3><p>Retries, stale data and incomplete inputs are normal. I build around them instead of pretending they won't happen.</p><span class="principle-foot">EDGE CASES / RECOVERY / INTEGRITY</span></article>
+          <article class="principle-card reveal-up" data-delay="180"><span class="principle-number">03</span><div class="principle-symbol symbol-proof">◎</div><h3>Show the evidence.</h3><p>Tests, readable architecture and honest limitations matter more than impressive-sounding claims.</p><span class="principle-foot">TESTS / TRACEABILITY / TRANSPARENCY</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section section-space" id="work" aria-labelledby="workTitle">
+      <div class="page-wrap">
+        <div class="section-heading reveal-up">
+          <div><p class="section-eyebrow"><span>01</span> SELECTED WORK</p><h2 id="workTitle">Projects with<br><em>a point of view.</em></h2></div>
+          <div class="section-heading-side"><p>Different problems. Different tools. One consistent habit: make the important behaviour clear, testable and useful.</p><span class="section-side-note">4 FEATURED CASE STUDIES <i>↘</i></span></div>
+        </div>
+        <div class="project-filters reveal-up" id="projectFilters" role="group" aria-label="Filter featured projects">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All projects <span>04</span></button>
+          <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Product engineering</button>
+          <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">Applied AI</button>
+          <button class="filter-button" type="button" data-filter="vision" aria-pressed="false">Computer vision</button>
+        </div>
         <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
-        <div class="work-footer reveal"><span>MORE CODE, EXPERIMENTS & ITERATIONS</span><a href="https://github.com/Ramkumar64?tab=repositories" target="_blank" rel="noreferrer">Browse all GitHub repositories ↗</a></div>
+        <div class="projects-foot reveal-up"><p>Curious about the implementation?</p><a href="https://github.com/Ramkumar64?tab=repositories" target="_blank" rel="noreferrer">Explore all my repositories <span>↗</span></a></div>
       </div>
     </section>
 
-    <section class="section wrap">
-      <div class="section-heading reveal"><div><p class="eyebrow section-index">03 / SYSTEMS VIEW</p><h2>From request<br><span>to reliable outcome.</span></h2></div><p class="section-note">A simplified pattern across my work: clear boundaries, explicit decisions and observable outputs.</p></div>
-      <div class="architecture-board reveal"><div class="architecture-top"><span>REFERENCE PATTERN / 001</span><span><i></i> SYSTEM FLOW</span></div><div class="architecture-flow">
-        <div class="flow-node"><small>01</small><b>⇥</b><strong>Input</strong><em>Request / event</em></div><i class="flow-line"></i><div class="flow-node"><small>02</small><b>⌕</b><strong>Context</strong><em>Auth / data / retrieval</em></div><i class="flow-line"></i><div class="flow-node core"><small>03</small><b>◇</b><strong>Decision core</strong><em>Rules / validation</em></div><i class="flow-line"></i><div class="flow-node"><small>04</small><b>▤</b><strong>Execution</strong><em>Transaction / model</em></div><i class="flow-line"></i><div class="flow-node"><small>05</small><b>↗</b><strong>Evidence</strong><em>Logs / tests / output</em></div>
-      </div><div class="architecture-foot"><span>BOUNDARIES BEFORE COMPLEXITY</span><span>FAIL CLOSED WHEN THE RULE IS CRITICAL</span><span>MEASURE WHAT YOU CLAIM</span></div></div>
-      <div class="systems-notes"><p class="reveal"><b>A / DATA</b>Model the state you need. Validate it at the write boundary.</p><p class="reveal"><b>B / SECURITY</b>Scope operations to identity. Keep secrets and privileged actions server-side.</p><p class="reveal"><b>C / QUALITY</b>Test invariants and adversarial paths, not only the happy path.</p></div>
-    </section>
-
-    <section class="section stack-section" id="toolkit"><div class="wrap">
-      <div class="section-heading reveal"><div><p class="eyebrow section-index">04 / TOOLKIT</p><h2>Tools are useful.<br><span>Understanding matters more.</span></h2></div><p class="section-note">A practical view of technologies and concepts used across my projects and academic work. No arbitrary proficiency bars.</p></div>
-      <div class="stack-list">
-        <div class="stack-row reveal"><h3><i>01</i> Languages</h3><div><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>C++</span><span>C</span><span>SQL</span></div></div>
-        <div class="stack-row reveal"><h3><i>02</i> Application engineering</h3><div><span>React</span><span>Next.js</span><span>Node.js</span><span>REST APIs</span><span>Vite</span><span>Streamlit</span></div></div>
-        <div class="stack-row reveal"><h3><i>03</i> AI / ML</h3><div><span>PyTorch</span><span>Scikit-learn</span><span>LLM tool calling</span><span>MCP</span><span>TF-IDF</span><span>OpenCV</span><span>YOLO</span><span>MLflow</span></div></div>
-        <div class="stack-row reveal"><h3><i>04</i> Data & infrastructure</h3><div><span>PostgreSQL</span><span>Supabase</span><span>SQLite</span><span>MongoDB</span><span>Docker</span><span>Git</span><span>Linux</span><span>GitHub Actions</span></div></div>
-        <div class="stack-row reveal"><h3><i>05</i> Engineering concepts</h3><div><span>Transactions</span><span>Idempotency</span><span>Row-level security</span><span>Concurrency</span><span>API contracts</span><span>Evaluation design</span><span>Retrieval</span><span>Temporal modelling</span></div></div>
-      </div>
-      <p class="stack-footnote"><b>NOTE</b> Kubernetes and microservices are areas of practical familiarity, not claims of production project ownership.</p>
-    </div></section>
-
-    <section class="section wrap" id="experience">
-      <div class="section-heading reveal"><div><p class="eyebrow section-index">05 / EXPERIENCE & EXPLORATION</p><h2>Learning by<br><span>building and refining.</span></h2></div><p class="section-note">A mix of internship experience, collaborative academic work and hands-on engineering projects.</p></div>
-      <div class="timeline">
-        <article class="timeline-entry reveal"><time>JUN 2024 — AUG 2024</time><i></i><div><small>INTERNSHIP / CHENNAI</small><h3>EDGEMATRIX Inc.</h3><b>AI / ML Engineer Intern</b><p>Worked on inference-pipeline improvements, model execution flow, dataset preparation and evaluation workflows, with attention to latency and repeatability.</p></div></article>
-        <article class="timeline-entry reveal"><time>JAN 2024 — MAY 2024</time><i></i><div><small>ACADEMIC / COLLABORATIVE WORK</small><h3>AI Lab — MIT, Anna University</h3><b>Project Lead</b><p>Coordinated a small team working on computer-vision and language-model projects, exploring model evaluation, medical-image analysis and practical ML workflows.</p></div></article>
-        <article class="timeline-entry reveal"><time>ONGOING</time><i></i><div><small>INDEPENDENT ENGINEERING</small><h3>Build · Test · Iterate</h3><b>Independent software and AI projects</b><p>Builds end-to-end applications and research prototypes, documents decisions and iterates through Git-based version control. Current focus spans reliable backend systems, agentic interfaces and applied AI.</p></div></article>
+    <section class="more-work-section">
+      <div class="page-wrap more-work-inner">
+        <div class="more-work-heading reveal-up"><div><p class="section-eyebrow"><span>02</span> MORE IN THE WORKBENCH</p><h2>Still curious.<br><em>Always building.</em></h2></div><p>Smaller experiments and academic projects that shaped how I think about software, machine learning and product development.</p></div>
+        <div class="more-work-list" id="moreWorkList"></div>
       </div>
     </section>
 
-    <section class="section wrap"><div class="side-projects reveal"><div><p class="eyebrow section-index">ALSO IN THE WORKBENCH</p><h2>Curiosity doesn't<br><span>fit in one category.</span></h2></div><div class="side-project-list"><p><i>01</i><strong>AI Chess Engine</strong><small>Move validation · Minimax · Alpha-Beta pruning · Voice interaction</small></p><p><i>02</i><strong>Academic MLOps Pipeline</strong><small>Experiment tracking · MLflow · Model evaluation</small></p><p><i>03</i><strong>Wine Prediction API</strong><small>Feature contracts · Preprocessing · Flask inference</small></p></div></div></section>
+    <section class="capabilities-section section-space" id="capabilities" aria-labelledby="capabilitiesTitle">
+      <div class="page-wrap">
+        <div class="capabilities-heading reveal-up"><p class="section-eyebrow"><span>03</span> WHAT I BRING</p><h2 id="capabilitiesTitle">The tools change.<br><em>The thinking travels.</em></h2><p>My work sits at the intersection of application engineering, backend reliability and applied intelligence.</p></div>
+        <div class="capability-grid">
+          <article class="capability-card capability-feature reveal-up"><div class="capability-index">A / BUILD</div><div class="capability-icon">↗</div><h3>Product & backend engineering</h3><p>Building the APIs, data models and application flows that make products work from request to result.</p><div class="skill-tags"><span>Python</span><span>Node.js</span><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Supabase</span></div></article>
+          <article class="capability-card reveal-up" data-delay="90"><div class="capability-index">B / APPLY</div><div class="capability-icon">✳</div><h3>Applied AI & machine learning</h3><p>Connecting models to real workflows with retrieval, structured outputs, computer vision and evaluation.</p><div class="skill-tags"><span>PyTorch</span><span>scikit-learn</span><span>LLM APIs</span><span>MCP</span><span>OpenCV</span><span>YOLOv8</span></div></article>
+          <article class="capability-card reveal-up" data-delay="180"><div class="capability-index">C / VERIFY</div><div class="capability-icon">⌁</div><h3>Engineering discipline</h3><p>Making systems easier to inspect, test and change with version control, containers and clear contracts.</p><div class="skill-tags"><span>Git</span><span>Docker</span><span>Linux</span><span>pytest</span><span>MLflow</span><span>SQL</span></div></article>
+        </div>
+        <div class="capability-note reveal-up"><span>ALWAYS LEARNING</span><p>Kubernetes and microservices are areas of practical familiarity for me — not claims of production project experience.</p></div>
+      </div>
+    </section>
 
-    <section class="section wrap contact-section" id="contact"><div class="contact-card reveal"><div class="contact-top"><p class="eyebrow section-index">06 / OPEN CHANNEL</p><span><i></i> AVAILABLE FOR A CONVERSATION</span></div><h2>Have a real problem<br>worth <em>engineering?</em></h2><p>I'm interested in software engineering, backend and applied AI roles where I can build, learn and contribute to systems that matter.</p><a class="email-link" href="mailto:ramaravind21135@gmail.com">ramaravind21135@gmail.com <b>↗</b></a><div class="social-links"><a href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://ramkumar64.github.io" target="_blank" rel="noreferrer">Portfolio ↗</a></div></div></section>
+    <section class="journey-section section-space" id="journey" aria-labelledby="journeyTitle">
+      <div class="page-wrap journey-layout">
+        <div class="journey-intro reveal-up"><p class="section-eyebrow"><span>04</span> THE JOURNEY</p><h2 id="journeyTitle">Built through<br><em>doing the work.</em></h2><p>My experience comes from internships, collaborative academic work and independent projects — with a steady focus on learning by building.</p><a class="text-link" href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a></div>
+        <div class="journey-timeline">
+          <article class="journey-entry reveal-up"><div class="journey-date">JUN 2024 — AUG 2024</div><div class="journey-marker"></div><div class="journey-body"><span>INTERNSHIP / CHENNAI</span><h3>EDGEMATRIX Inc.</h3><strong>AI / ML Engineer Intern</strong><p>Worked on inference-pipeline improvements, model execution flow, dataset preparation and evaluation workflows, with attention to latency and repeatability.</p></div></article>
+          <article class="journey-entry reveal-up" data-delay="100"><div class="journey-date">JAN 2024 — MAY 2024</div><div class="journey-marker"></div><div class="journey-body"><span>ACADEMIC / COLLABORATIVE WORK</span><h3>AI Lab — MIT, Anna University</h3><strong>Project Lead</strong><p>Coordinated a small team exploring computer-vision and language-model projects, model evaluation, medical-image analysis and practical ML workflows.</p></div></article>
+          <article class="journey-entry reveal-up" data-delay="200"><div class="journey-date">ONGOING</div><div class="journey-marker"></div><div class="journey-body"><span>INDEPENDENT ENGINEERING</span><h3>Build. Test. Refine.</h3><strong>Software & AI projects</strong><p>Building end-to-end applications and research prototypes, documenting decisions and iterating through Git-based version control.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-orbit contact-orbit-one" aria-hidden="true"></div><div class="contact-orbit contact-orbit-two" aria-hidden="true"></div>
+      <div class="page-wrap contact-inner">
+        <p class="section-eyebrow reveal-up"><span>05</span> YOUR NEXT TEAMMATE?</p>
+        <h2 class="contact-title reveal-up" id="contactTitle">Let's make<br>something <em>matter.</em></h2>
+        <p class="contact-copy reveal-up">I'm looking for software engineering, backend and applied AI opportunities where I can take ownership, keep learning and contribute to products people rely on.</p>
+        <a class="contact-email magnetic reveal-up" href="mailto:ramaravind21135@gmail.com">ramaravind21135@gmail.com <span>↗</span></a>
+        <div class="contact-socials reveal-up"><a href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://ramkumar64.github.io" target="_blank" rel="noreferrer">Portfolio ↗</a></div>
+      </div>
+    </section>
   </main>
-  <footer class="footer wrap"><a class="footer-logo" href="#home">R<span>.</span></a><span>Designed around the work, not the buzzwords.</span><small>© <span id="year"></span> RAMKUMAR R.</small><a href="#home">BACK TO TOP ↑</a></footer>
 
-  <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle"><form method="dialog"><button class="dialog-close" aria-label="Close case study">×</button></form><div class="dialog-body" id="caseBody"></div></dialog>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="footer-brand" href="#top">R<span>.</span></a><p>Made with intent. Built with curiosity.</p><span>© <span id="currentYear"></span> RAMKUMAR R.</span><a class="back-to-top" href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle"><div class="case-dialog-inner" id="caseDialogInner"></div></dialog>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -1,34 +1,37 @@
-# Ramkumar R. — Developer Portfolio
+# Ramkumar R. — Software Engineer & AI Builder
 
-A responsive, engineering-focused portfolio built as a lightweight static site for GitHub Pages. The redesign is centered on verified project work, system architecture, technical decisions, evidence and limitations rather than arbitrary skill meters.
+A responsive, motion-led portfolio for GitHub Pages. The experience uses a warm editorial visual system, large readable type, project-specific interface illustrations, interactive case studies, responsive navigation and lightweight scroll/cursor motion.
 
 ## Run locally
 
-No build tool or package installation is required.
+No build step or package installation is required. Open `index.html` directly, or run:
 
-- Open `index.html` directly, or
-- Run `python -m http.server 8000` from this directory and visit `http://localhost:8000`.
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
 
 ## Files
 
-- `index.html` — semantic page structure and metadata.
-- `styles.css` — design system, responsive layouts, animations and reduced-motion support.
-- `app.js` — project case-study data, filters, accessible dialog, terminal interactions and progressive enhancements.
-- `favicon.svg` — portfolio mark.
+- `index.html` — semantic page structure, metadata and navigation.
+- `styles.css` — responsive design system, project illustrations, transitions and reduced-motion support.
+- `app.js` — project content, filters, case-study dialogs, pointer interactions and canvas animation.
+- `favicon.svg` — site mark.
+- `scripts/check-content.mjs` — static content and source checks.
 
-## Project content policy
+## Project accuracy
 
-Project write-ups are based on the public repository documentation and inspected source files. Claims are intentionally bounded:
+Project summaries are intentionally bounded to the source and work described:
 
-- Twiggy Genie: production MCP smoke coverage is documented; the official LLM intent evaluation is not claimed as complete.
-- Unipay: deposits, withdrawals and exchange rates are simulated, not connected to real banks or payment providers.
-- Crowd Surge: research prototype, not a validated life-safety system; source videos and trained weights are not committed.
-- Customer Support Intelligence: uses synthetic support data and lightweight TF-IDF retrieval, not a production vector database.
-- PharmaCart: the public repository snapshot is primarily the frontend; no complete standalone backend is claimed.
-- Wine Prediction API: the public repository does not include the serialized model/scaler artifacts referenced by the Flask app.
-
-The public GitHub repository links on each case study are the source of truth. Please review every date, role description and achievement before publishing.
+- Twiggy Genie: 68 deterministic tests and 8/8 required MCP tools in the documented production smoke test; the formal LLM intent evaluation is not claimed as complete. ETA is heuristic and order progression is simulated.
+- Unipay: a simulated multi-currency wallet; it is not connected to banks, payment gateways or live FX.
+- Customer Support Intelligence: synthetic support data and local TF-IDF retrieval, not a production vector database.
+- Crowd Surge: a research prototype, not a validated life-safety or emergency-response system.
+- PharmaCart: public repository evidence is primarily the frontend; no complete standalone backend is claimed.
+- Wine Prediction API: the repository does not include the serialized model and scaler artifacts referenced by the Flask application.
+- Kubernetes and microservices are described as practical familiarity, not production project experience.
 
 ## Deployment
 
-The current GitHub Pages site is served from the repository's production branch. Develop and review this redesign on `portfolio-rebuild`; do not merge it into `main` until it has been tested and approved. After merge, verify the live URL and all outbound links.
+The site is a static GitHub Pages build. Review the live URL and outbound links after publishing. No runtime server or API key is required for the portfolio itself.
