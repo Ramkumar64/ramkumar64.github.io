@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4efe7">
+  <meta name="theme-color" content="#151923">
   <meta name="description" content="Ramkumar R. builds thoughtful software across backend engineering, reliable product systems and applied AI.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ramkumar R. — Software Engineer & AI Builder">
@@ -13,7 +13,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <title>Ramkumar R. — Software Engineer & AI Builder</title>
 </head>
@@ -127,6 +127,59 @@
       </div>
     </section>
 
+    <section class="policy-lab-section" id="lab" aria-labelledby="labTitle">
+      <div class="page-wrap">
+        <div class="lab-heading reveal-up">
+          <div>
+            <p class="section-eyebrow"><span>02</span> INTERACTIVE ENGINEERING / POLICY LAB</p>
+            <h2 id="labTitle">Don't just read the code.<br><em>Challenge the rules.</em></h2>
+          </div>
+          <div class="lab-heading-copy">
+            <p>Change an order scenario and run the same kind of deterministic checks used in Twiggy Genie. Watch the system explain exactly why it allows or blocks a request.</p>
+            <span>LOCAL SIMULATION · SAMPLE DATA · NO API REQUIRED</span>
+          </div>
+        </div>
+
+        <div class="policy-lab reveal-up">
+          <aside class="lab-scenarios" aria-label="Choose a policy test scenario">
+            <div class="lab-panel-label"><span>01 / INPUT SCENARIO</span><i>SELECT ONE</i></div>
+            <button class="lab-scenario is-selected" type="button" data-lab-scenario="safe" aria-pressed="true">
+              <span class="scenario-icon scenario-safe">✓</span><span><strong>Within policy</strong><small>All constraints satisfied</small></span><b>↗</b>
+            </button>
+            <button class="lab-scenario" type="button" data-lab-scenario="allergen" aria-pressed="false">
+              <span class="scenario-icon scenario-alert">!</span><span><strong>Allergen conflict</strong><small>Ingredient is restricted</small></span><b>↗</b>
+            </button>
+            <button class="lab-scenario" type="button" data-lab-scenario="budget" aria-pressed="false">
+              <span class="scenario-icon scenario-alert">₹</span><span><strong>Budget exceeded</strong><small>Cart exceeds the limit</small></span><b>↗</b>
+            </button>
+            <button class="lab-scenario" type="button" data-lab-scenario="eta" aria-pressed="false">
+              <span class="scenario-icon scenario-alert">↗</span><span><strong>ETA too high</strong><small>Delivery misses the limit</small></span><b>↗</b>
+            </button>
+            <button class="lab-scenario" type="button" data-lab-scenario="unknown" aria-pressed="false">
+              <span class="scenario-icon scenario-unknown">?</span><span><strong>Unknown ingredients</strong><small>Fail closed on missing data</small></span><b>↗</b>
+            </button>
+            <div class="lab-scenario-foot"><span class="lab-pulse"></span> DETERMINISTIC RULES / NOT A CHAT PROMPT</div>
+          </aside>
+
+          <div class="lab-inspector">
+            <div class="lab-panel-label"><span>02 / REQUEST INSPECTOR</span><i>JSON VIEW</i></div>
+            <div class="lab-code-window">
+              <div class="lab-code-top"><span><i></i><i></i><i></i></span><b>order.request.json</b><span>READ ONLY</span></div>
+              <pre class="lab-json" id="labJson" aria-live="polite"><span class="json-muted">// Choose a scenario to inspect its inputs.</span></pre>
+            </div>
+            <div class="lab-contract"><span>CONTRACT</span><code>checkOrder(user, cart, rules)</code></div>
+            <button class="lab-run-button" id="runPolicyCheck" type="button"><span>Run policy checks</span><b>↗</b></button>
+          </div>
+
+          <div class="lab-output" id="labOutput" aria-live="polite" aria-atomic="true">
+            <div class="lab-panel-label"><span>03 / EXECUTION TRACE</span><i>AWAITING RUN</i></div>
+            <div class="lab-empty-state"><span class="lab-empty-icon">⌁</span><strong>Ready when you are.</strong><p>Select a scenario, then run the checks to see the decision trace.</p></div>
+          </div>
+        </div>
+        <p class="lab-disclaimer">This is an interactive, client-side teaching simulation using sample order data. It demonstrates the policy logic and failure modes; it does not connect to or place orders through the live Twiggy Genie backend.</p>
+      </div>
+    </section>
+
     <section class="more-work-section">
       <div class="page-wrap more-work-inner">
         <div class="more-work-heading reveal-up"><div><p class="section-eyebrow"><span>02</span> MORE IN THE WORKBENCH</p><h2>Still curious.<br><em>Always building.</em></h2></div><p>Smaller experiments and academic projects that shaped how I think about software, machine learning and product development.</p></div>
@@ -158,13 +211,43 @@
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contactTitle">
-      <div class="contact-orbit contact-orbit-one" aria-hidden="true"></div><div class="contact-orbit contact-orbit-two" aria-hidden="true"></div>
-      <div class="page-wrap contact-inner">
-        <p class="section-eyebrow reveal-up"><span>05</span> YOUR NEXT TEAMMATE?</p>
-        <h2 class="contact-title reveal-up" id="contactTitle">Let's make<br>something <em>matter.</em></h2>
-        <p class="contact-copy reveal-up">I'm looking for software engineering, backend and applied AI opportunities where I can take ownership, keep learning and contribute to products people rely on.</p>
-        <a class="contact-email magnetic reveal-up" href="mailto:ramaravind21135@gmail.com">ramaravind21135@gmail.com <span>↗</span></a>
-        <div class="contact-socials reveal-up"><a href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://ramkumar64.github.io" target="_blank" rel="noreferrer">Portfolio ↗</a></div>
+      <div class="contact-grid-bg" aria-hidden="true"></div>
+      <div class="contact-orbit contact-orbit-one" aria-hidden="true"></div>
+      <div class="contact-orbit contact-orbit-two" aria-hidden="true"></div>
+      <div class="page-wrap contact-layout">
+        <div class="contact-copy-column">
+          <p class="contact-kicker reveal-up"><span class="contact-kicker-dot"></span> OPEN TO SOFTWARE / BACKEND / APPLIED AI ROLES</p>
+          <p class="contact-overline reveal-up">05 / THE NEXT BUILD STARTS HERE</p>
+          <h2 class="contact-title reveal-up" id="contactTitle">Let's make<br>work that <em>matters.</em></h2>
+          <p class="contact-copy reveal-up">Looking for a developer who thinks beyond the interface? I enjoy turning complex requirements into clear APIs, reliable workflows and useful AI-powered products. Let's talk about what your team is building.</p>
+          <div class="contact-proof reveal-up"><span class="contact-proof-icon">✳</span><span><strong>Curious by default.</strong><small>Ready to learn, contribute and own the details.</small></span></div>
+        </div>
+
+        <div class="contact-channel-column reveal-up">
+          <div class="contact-channel-heading"><span>CHOOSE YOUR CHANNEL</span><span>01 — 03</span></div>
+          <a class="contact-channel contact-channel-email magnetic" href="mailto:ramaravind21135@gmail.com">
+            <span class="contact-channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6.5h17v11h-17z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="contact-channel-text"><small>01 / EMAIL · BEST FOR RECRUITERS</small><strong>ramaravind21135@gmail.com</strong><em>Start a conversation</em></span>
+            <span class="contact-channel-arrow">↗</span>
+          </a>
+          <a class="contact-channel magnetic" href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">
+            <span class="contact-channel-icon contact-icon-linkedin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1ZM3.5 9.1h3.4v11.4H3.5zm5.6 0h3.25v1.56h.05c.45-.86 1.56-1.76 3.2-1.76 3.42 0 4.05 2.25 4.05 5.17v6.43h-3.4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.19 1.47-2.19 3v5.8H9.1z"/></svg>
+            </span>
+            <span class="contact-channel-text"><small>02 / LINKEDIN · PROFESSIONAL PROFILE</small><strong>Let's connect professionally</strong><em>Experience, projects and updates</em></span>
+            <span class="contact-channel-arrow">↗</span>
+          </a>
+          <a class="contact-channel magnetic" href="https://github.com/Ramkumar64" target="_blank" rel="noreferrer">
+            <span class="contact-channel-icon contact-icon-github" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.77 2.6 4.12 1.83.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.16-2.99-.12-.29-.5-1.42.11-2.95 0 0 .95-.3 3.12 1.14a10.86 10.86 0 0 1 5.68 0c2.16-1.44 3.1-1.14 3.1-1.14.62 1.53.23 2.66.12 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.25-5.1 5.53.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            </span>
+            <span class="contact-channel-text"><small>03 / GITHUB · SOURCE & PROJECTS</small><strong>Explore what I've built</strong><em>Code, documentation and experiments</em></span>
+            <span class="contact-channel-arrow">↗</span>
+          </a>
+          <div class="contact-channel-foot"><span>CHENNAI, INDIA</span><span>MADE WITH INTENT <b>✳</b></span></div>
+        </div>
       </div>
     </section>
   </main>
