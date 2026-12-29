@@ -26,5 +26,13 @@ assert.ok(html.includes('data-filter="backend"'), "Backend systems filter is req
 assert.ok(js.includes('category: ["ai", "backend"]'), "Twiggy Genie must appear in both Applied AI and Backend filters");
 assert.ok(js.includes('category: ["product", "backend"]'), "Unipay must appear in both Product engineering and Backend filters");
 assert.ok(html.includes("ramaravind21135@gmail.com"), "Contact email missing");
+assert.ok(html.includes('id="lab"'), "Interactive policy lab section is required");
+assert.ok(html.includes('data-lab-scenario="safe"') && html.includes('data-lab-scenario="allergen"') && html.includes('data-lab-scenario="budget"') && html.includes('data-lab-scenario="eta"') && html.includes('data-lab-scenario="unknown"'), "Policy lab scenarios are required");
+assert.ok(js.includes("function evaluateOrderPolicy"), "Policy lab must run deterministic checks");
+assert.ok(js.includes("Ingredient metadata") && js.includes("Allergen policy") && js.includes("Budget guard") && js.includes("Delivery window"), "Policy lab must expose its rule trace");
+assert.ok(html.includes("contact-channel-icon") && html.includes("contact-icon-linkedin") && html.includes("contact-icon-github"), "Contact channel icons are required");
+assert.ok(css.includes(".contact-channel-email") && css.includes(".contact-channel-text strong"), "High-contrast contact cards are required");
+assert.ok(html.includes('href="#lab"'), "Policy lab must be reachable from navigation");
+
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
