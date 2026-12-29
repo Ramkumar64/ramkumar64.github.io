@@ -443,3 +443,81 @@ renderMoreWork();
 observeReveals();
 initHeroCanvas();
 document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+
+// Interactive Policy Lab: a client-side simulation of explicit order rules.
+// It uses fixed sample scenarios and never makes a network request or places an order.
+const labScenarios = {
+  safe: {name:"Within policy",cartTotal:620,budget:700,ingredients:["rice","chicken","ginger"],blockedAllergens:["peanut"],eta:32,maxEta:45,catalogKnown:true},
+  allergen: {name:"Allergen conflict",cartTotal:620,budget:700,ingredients:["noodles","peanut sauce"],blockedAllergens:["peanut"],eta:32,maxEta:45,catalogKnown:true},
+  budget: {name:"Budget exceeded",cartTotal:840,budget:700,ingredients:["rice","chicken"],blockedAllergens:["peanut"],eta:32,maxEta:45,catalogKnown:true},
+  eta: {name:"ETA too high",cartTotal:620,budget:700,ingredients:["rice","chicken"],blockedAllergens:["peanut"],eta:54,maxEta:45,catalogKnown:true},
+  unknown: {name:"Unknown ingredients",cartTotal:620,budget:700,ingredients:["chef's special (ingredient data missing)"],blockedAllergens:["peanut"],eta:32,maxEta:45,catalogKnown:false}
+};
+const labButtons = [...document.querySelectorAll("[data-lab-scenario]")];
+const labJson = document.getElementById("labJson");
+const labOutput = document.getElementById("labOutput");
+const labRunButton = document.getElementById("runPolicyCheck");
+let activeLabScenario = "safe";
+
+function renderLabScenario(key) {
+  const scenario = labScenarios[key];
+  if (!scenario || !labJson || !labOutput) return;
+  activeLabScenario = key;
+  labButtons.forEach(button => {
+    const selected = button.dataset.labScenario === key;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  const input = {
+    cart: {totalINR:scenario.cartTotal, ingredients:scenario.ingredients},
+    rules: {blockedAllergens:scenario.blockedAllergens, budgetLimitINR:scenario.budget, maxEtaMinutes:scenario.maxEta},
+    delivery: {estimatedMinutes:scenario.eta},
+    catalogMetadataComplete:scenario.catalogKnown
+  };
+  const json = JSON.stringify(input, null, 2);
+  const highlighted = json
+    .replace(/("(?:[^"\\]|\\.)+")(?=\\s*:)/g, '<span class="json-key">$1</span>')
+    .replace(/:\\s*("(?:[^"\\]|\\.)+")/g, ': <span class="json-string">$1</span>')
+    .replace(/:\\s*(\\d+|true|false)/g, ': <span class="json-value">$1</span>');
+  labJson.innerHTML = highlighted;
+  labOutput.classList.remove("is-running");
+  labOutput.innerHTML = '<div class="lab-panel-label"><span>03 / EXECUTION TRACE</span><i>READY TO RUN</i></div><div class="lab-empty-state"><span class="lab-empty-icon">⌁</span><strong>Scenario loaded.</strong><p>Run the contract to inspect every rule decision.</p></div>';
+}
+
+function evaluateOrderPolicy(scenario) {
+  const hasIngredientMetadata = scenario.catalogKnown;
+  const ingredientOverlap = scenario.ingredients.some(ingredient =>
+    scenario.blockedAllergens.some(allergen => ingredient.toLowerCase().includes(allergen.toLowerCase()))
+  );
+  const checks = [
+    {label:"Ingredient metadata",ok:hasIngredientMetadata,detail:hasIngredientMetadata ? "Ingredient data is available for policy evaluation." : "Ingredient data is incomplete. The request is rejected rather than guessed."},
+    {label:"Allergen policy",ok:hasIngredientMetadata && !ingredientOverlap,detail:!hasIngredientMetadata ? "Cannot verify allergens without complete ingredient metadata." : ingredientOverlap ? "A restricted allergen appears in the selected ingredients." : "No restricted allergens found in the ingredient list."},
+    {label:"Budget guard",ok:scenario.cartTotal <= scenario.budget,detail:"Cart ₹" + scenario.cartTotal + (scenario.cartTotal <= scenario.budget ? " is within the " : " exceeds the ") + "₹" + scenario.budget + " budget."},
+    {label:"Delivery window",ok:scenario.eta <= scenario.maxEta,detail:"Estimated " + scenario.eta + " min " + (scenario.eta <= scenario.maxEta ? "fits within the " : "exceeds the ") + scenario.maxEta + " min limit."}
+  ];
+  return {allowed:checks.every(check => check.ok),checks};
+}
+
+function runLabChecks() {
+  const scenario = labScenarios[activeLabScenario];
+  if (!scenario || !labOutput) return;
+  const result = evaluateOrderPolicy(scenario);
+  const status = result.allowed ? "ALLOW" : "BLOCK";
+  const checkMarkup = result.checks.map(check =>
+    '<li><span class="lab-check-mark ' + (check.ok ? '' : 'is-fail') + '">' + (check.ok ? '✓' : '×') + '</span><span><strong>' + check.label + '</strong><small>' + check.detail + '</small></span></li>'
+  ).join("");
+  labOutput.classList.remove("is-running");
+  labOutput.innerHTML =
+    '<div class="lab-panel-label"><span>03 / EXECUTION TRACE</span><i>4 RULES EVALUATED</i></div>' +
+    '<div class="lab-verdict ' + (result.allowed ? '' : 'is-blocked') + '">' +
+      '<span class="lab-verdict-icon">' + (result.allowed ? '✓' : '×') + '</span>' +
+      '<span><strong>ORDER ' + status + '</strong><small>' +
+      (result.allowed ? 'All policy checks passed.' : result.checks.filter(check => !check.ok).length + ' rule(s) prevented this order.') +
+      '</small></span></div><ul class="lab-check-list">' + checkMarkup + '</ul>';
+  requestAnimationFrame(() => labOutput.classList.add("is-running"));
+}
+
+labButtons.forEach(button => button.addEventListener("click", () => renderLabScenario(button.dataset.labScenario)));
+labRunButton?.addEventListener("click", runLabChecks);
+renderLabScenario("safe");
