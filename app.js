@@ -477,9 +477,9 @@ function renderLabScenario(key) {
   };
   const json = JSON.stringify(input, null, 2);
   const highlighted = json
-    .replace(/("(?:[^"\\]|\\.)+")(?=\\s*:)/g, '<span class="json-key">$1</span>')
-    .replace(/:\\s*("(?:[^"\\]|\\.)+")/g, ': <span class="json-string">$1</span>')
-    .replace(/:\\s*(\\d+|true|false)/g, ': <span class="json-value">$1</span>');
+    .replace(/("(?:[^"\\]|\\.)+")(?=\s*:)/g, '<span class="json-key">$1</span>')
+    .replace(/:\s*("(?:[^"\\]|\\.)+")/g, ': <span class="json-string">$1</span>')
+    .replace(/:\s*(\d+|true|false)/g, ': <span class="json-value">$1</span>');
   labJson.innerHTML = highlighted;
   labOutput.classList.remove("is-running");
   labOutput.innerHTML = '<div class="lab-panel-label"><span>03 / EXECUTION TRACE</span><i>READY TO RUN</i></div><div class="lab-empty-state"><span class="lab-empty-icon">⌁</span><strong>Scenario loaded.</strong><p>Run the contract to inspect every rule decision.</p></div>';
