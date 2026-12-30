@@ -728,3 +728,56 @@ html{scroll-padding-top:104px}
   .hero-section::before{transform:none!important;transition:none!important}
   .reveal-up,.reveal-scale{transition:none!important}
 }
+
+
+/* V5 scroll feel: native continuous page movement, not slide-sized panels. */
+.flow-experience{align-items:start}
+.flow-step{
+  min-height:0;
+  padding:23px 25px 20px;
+  opacity:.76;
+  transform:none;
+  transition:opacity .38s ease,border-color .32s ease,background .32s ease,box-shadow .35s ease;
+}
+.flow-step:hover{opacity:.95;transform:none}
+.flow-step.is-active{opacity:1;transform:none;box-shadow:inset 2px 0 #75dcff,0 12px 36px rgba(0,0,0,.17)}
+.flow-step-top{margin-bottom:19px}
+.flow-step>span:not(.flow-step-top){margin-top:9px}
+.flow-step .flow-step-cue{padding-top:14px}
+.flow-stage{
+  position:relative;
+  top:auto;
+  height:auto;
+  min-height:0;
+}
+.flow-node-grid{min-height:288px;flex:initial}
+.flow-stage-copy{margin-top:17px;padding:17px 0 16px}
+.flow-stage-header{flex-wrap:wrap}
+.flow-stage::before{transition:left .45s ease}
+.flow-stage-status i{animation-duration:3.5s}
+
+/* Keep entrance motion understated so wheel/trackpad movement feels continuous. */
+.reveal-up,.reveal-scale{
+  filter:none;
+  transition:opacity .48s ease,transform .52s ease;
+  transition-delay:var(--delay,0ms);
+  will-change:opacity,transform;
+}
+.reveal-up{transform:translate3d(0,14px,0)}
+.reveal-scale{transform:translate3d(0,10px,0) scale(.99)}
+.reveal-up.is-visible,.reveal-scale.is-visible{opacity:1;filter:none;transform:translate3d(0,0,0) scale(1)}
+@media(max-width:900px){
+  .flow-stage{position:relative;top:auto;height:auto;min-height:0;order:-1}
+  .flow-node-grid{min-height:288px}
+  .flow-step{min-height:0}
+}
+@media(max-width:600px){
+  .flow-stage{min-height:0}
+  .flow-node-grid{min-height:260px}
+  .flow-step{min-height:0;padding:21px 20px 18px}
+  .flow-step-top{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .flow-step,.flow-stage::before,.flow-stage-status i,.reveal-up,.reveal-scale{transition:none!important;animation:none!important}
+  .reveal-up,.reveal-scale{opacity:1!important;transform:none!important}
+}

@@ -28,7 +28,7 @@ npm test
 
 ## Interaction notes
 
-- The chapter rail tracks the visitor's position and links to the main page sections. It does not take control of scrolling or force scroll snapping.
+- The chapter rail tracks the visitor's position and links to the main page sections. Scrolling remains native and continuous: the walkthrough has no sticky/pinned stage, full-screen step cards, scroll snapping or automatic scroll-to-step behavior.
 - The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is an illustrative explanation only; it does not call the project backend or create an order.
 - The Policy Lab is a client-side simulation using fixed sample scenarios. It never calls the live service.
 - All scroll and ambient motion has a reduced-motion fallback.

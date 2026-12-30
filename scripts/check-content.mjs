@@ -33,7 +33,7 @@ assert.ok(js.includes("Ingredient metadata") && js.includes("Allergen policy") &
 assert.ok(html.includes("contact-channel-icon") && html.includes("contact-icon-linkedin") && html.includes("contact-icon-github"), "Contact channel icons are required");
 assert.ok(css.includes(".contact-channel-email") && css.includes(".contact-channel-text strong"), "High-contrast contact cards are required");
 assert.ok(html.includes('href="#lab"'), "Policy lab must be reachable from navigation");
-assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-6"), "V4 assets must use fresh cache keys");
+assert.ok(html.includes("styles.css?v=20261230-6") && html.includes("app.js?v=20261230-7"), "V4 assets must use fresh cache keys");
 
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
@@ -49,3 +49,8 @@ assert.ok(html.includes('data-chapter-link') && html.includes('id="chapterRailPr
 assert.ok(html.includes('<a href="#flow">How it works</a>'), "Desktop navigation must include the guided flow section");
 assert.ok(js.includes("function setFlowStep") && js.includes("function updateChapterRail"), "Guided scroll interactions must be initialized");
 assert.ok(css.includes(".chapter-rail") && css.includes(".flow-stage") && css.includes("prefers-reduced-motion"), "Guided scroll styles and reduced-motion fallback are required");
+
+assert.ok(html.includes("styles.css?v=20261230-6") && html.includes("app.js?v=20261230-7"), "Continuous-scroll asset versions are required");
+assert.ok(!js.includes('button.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});'), "Selecting a walkthrough card must not force a scroll jump");
+assert.ok(css.includes(".flow-step{\n  min-height:0;") && css.includes(".flow-stage{\n  position:relative;"), "Walkthrough must use compact steps and a non-sticky stage");
+assert.ok(readme.includes("native and continuous"), "README must describe continuous non-pinned scrolling");

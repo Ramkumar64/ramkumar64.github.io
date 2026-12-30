@@ -586,7 +586,6 @@ function setFlowStep(index) {
 flowStepButtons.forEach((button, index) => {
   button.addEventListener("click", () => {
     setFlowStep(index);
-    button.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});
   });
 });
 if ("IntersectionObserver" in window && !reducedMotion && flowStepButtons.length) {
