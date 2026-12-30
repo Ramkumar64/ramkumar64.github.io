@@ -1,6 +1,6 @@
 # Ramkumar R. — Software Engineer & AI Builder
 
-A responsive, motion-led portfolio for GitHub Pages. The experience uses a warm editorial visual system, large readable type, project-specific interface illustrations, interactive case studies, responsive navigation and lightweight scroll/cursor motion.
+A responsive, dark-cinematic portfolio for GitHub Pages, designed as a guided engineering walkthrough rather than a static project list. The experience includes a persistent chapter navigator, a scroll-synced architecture story, interactive case studies, a deterministic policy lab, project filters, pointer micro-interactions and reduced-motion support.
 
 ## Run locally
 
@@ -12,13 +12,26 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+Run the repository's static checks with:
+
+```bash
+npm test
+```
+
 ## Files
 
-- `index.html` — semantic page structure, metadata and navigation.
-- `styles.css` — responsive design system, project illustrations, transitions and reduced-motion support.
-- `app.js` — project content, filters, case-study dialogs, pointer interactions and canvas animation.
+- `index.html` — semantic page structure, chapter navigation, metadata and content.
+- `styles.css` — dark visual system, responsive layout, scroll choreography and reduced-motion support.
+- `app.js` — project content, chapter tracking, scroll-synced order walkthrough, filters, case-study dialogs, pointer interactions, canvas animation and policy lab.
 - `favicon.svg` — site mark.
 - `scripts/check-content.mjs` — static content and source checks.
+
+## Interaction notes
+
+- The chapter rail tracks the visitor's position and links to the main page sections. It does not take control of scrolling or force scroll snapping.
+- The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is an illustrative explanation only; it does not call the project backend or create an order.
+- The Policy Lab is a client-side simulation using fixed sample scenarios. It never calls the live service.
+- All scroll and ambient motion has a reduced-motion fallback.
 
 ## Project accuracy
 

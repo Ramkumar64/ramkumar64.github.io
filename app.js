@@ -521,3 +521,141 @@ function runLabChecks() {
 labButtons.forEach(button => button.addEventListener("click", () => renderLabScenario(button.dataset.labScenario)));
 labRunButton?.addEventListener("click", runLabChecks);
 renderLabScenario("safe");
+
+
+// V4 guided scroll experience: chapter rail + scroll-synced architecture story.
+const flowCopy = [
+  {
+    count:"01 / 04 · REQUEST",
+    title:"Intent enters the system.",
+    body:"The model helps interpret the request. User preferences and restrictions remain explicit inputs; the model does not own the final policy decision.",
+    footer:"WAITING FOR A STRUCTURED REQUEST"
+  },
+  {
+    count:"02 / 04 · POLICY",
+    title:"Rules are evaluated in code.",
+    body:"The shared order contract checks diet, allergens, total budget and delivery ETA. Incomplete ingredient metadata is rejected rather than guessed.",
+    footer:"DETERMINISTIC CHECK · FAIL CLOSED"
+  },
+  {
+    count:"03 / 04 · PREVIEW",
+    title:"Approval is bound to fresh state.",
+    body:"A short-lived, single-use confirmation is bound to the user, cart version, price, rules, profile, delivery location and ETA. A changed snapshot cannot reuse it.",
+    footer:"ONE-USE CONFIRMATION SNAPSHOT"
+  },
+  {
+    count:"04 / 04 · CUSTOMER",
+    title:"The user owns the final action.",
+    body:"The model cannot call the order-placement tool. The customer reviews the preview and gives a separate confirmation before the transaction is committed.",
+    footer:"EXPLICIT CUSTOMER CONFIRMATION"
+  }
+];
+const flowStepButtons = [...document.querySelectorAll("[data-flow-step]")];
+const flowNodes = [...document.querySelectorAll("[data-flow-node]")];
+const flowProgress = document.querySelectorAll(".flow-stage-progress i");
+const flowStage = document.getElementById("flowStage");
+const flowStageCopy = document.getElementById("flowStageCopy");
+let activeFlowIndex = 0;
+
+function setFlowStep(index) {
+  if (!flowCopy[index] || !flowStage) return;
+  activeFlowIndex = index;
+  const item = flowCopy[index];
+  flowStepButtons.forEach((button, buttonIndex) => {
+    const active = buttonIndex === index;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  flowNodes.forEach((node, nodeIndex) => {
+    node.classList.toggle("is-active", nodeIndex === index);
+    node.classList.toggle("is-complete", nodeIndex < index);
+  });
+  [...flowProgress].forEach((dot, dotIndex) => {
+    dot.classList.toggle("is-active", dotIndex === index);
+    dot.classList.toggle("is-complete", dotIndex < index);
+  });
+  flowStage.dataset.stage = String(index);
+  flowStage.style.setProperty("--flow-position", (index * 33.333) + "%");
+  document.getElementById("flowStageCount").textContent = item.count;
+  document.getElementById("flowStageHeadline").textContent = item.title;
+  document.getElementById("flowStageDescription").textContent = item.body;
+  document.getElementById("flowStageFooter").textContent = item.footer;
+  flowStageCopy.classList.remove("is-changing");
+  requestAnimationFrame(() => flowStageCopy.classList.add("is-changing"));
+}
+flowStepButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    setFlowStep(index);
+    button.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});
+  });
+});
+if ("IntersectionObserver" in window && !reducedMotion && flowStepButtons.length) {
+  const flowObserver = new IntersectionObserver(entries => {
+    const candidates = entries.filter(entry => entry.isIntersecting);
+    if (!candidates.length) return;
+    candidates.sort((a,b) => b.intersectionRatio - a.intersectionRatio);
+    const index = flowStepButtons.indexOf(candidates[0].target);
+    if (index >= 0) setFlowStep(index);
+  }, {rootMargin:"-34% 0px -34% 0px", threshold:[0.1,0.25,0.45,0.65,0.85]});
+  flowStepButtons.forEach(button => flowObserver.observe(button));
+}
+setFlowStep(0);
+
+// A compact chapter rail keeps the long page legible and navigable.
+const chapterLinks = [...document.querySelectorAll("[data-chapter-link]")];
+const chapterCounter = document.getElementById("chapterCounter");
+const chapterRailProgress = document.getElementById("chapterRailProgress");
+const chapterTargets = chapterLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+let chapterFrame = 0;
+
+function updateChapterRail() {
+  chapterFrame = 0;
+  if (!chapterLinks.length || !chapterTargets.length) return;
+  const pivot = Math.min(window.innerHeight * 0.43, 360);
+  let activeIndex = 0;
+  chapterTargets.forEach((target, index) => {
+    if (target.getBoundingClientRect().top <= pivot) activeIndex = index;
+  });
+  chapterLinks.forEach((link, index) => {
+    const active = index === activeIndex;
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  if (chapterCounter) {
+    chapterCounter.textContent = String(activeIndex + 1).padStart(2,"0") + " / " + String(chapterLinks.length).padStart(2,"0");
+  }
+  if (chapterRailProgress) {
+    chapterRailProgress.style.height = (chapterLinks.length > 1 ? activeIndex / (chapterLinks.length - 1) * 100 : 0) + "%";
+  }
+}
+function scheduleChapterRail() {
+  if (!chapterFrame) chapterFrame = requestAnimationFrame(updateChapterRail);
+}
+window.addEventListener("scroll", scheduleChapterRail, {passive:true});
+window.addEventListener("resize", scheduleChapterRail, {passive:true});
+chapterLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    const target = document.querySelector(link.getAttribute("href"));
+    target?.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"start"});
+  });
+});
+updateChapterRail();
+
+// Gentle hero depth tied to page progress; no scroll-jacking or forced snapping.
+const heroSection = document.querySelector(".hero-section");
+if (heroSection && !reducedMotion) {
+  let heroFrame = 0;
+  function updateHeroDepth() {
+    heroFrame = 0;
+    const rect = heroSection.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+    heroSection.style.setProperty("--hero-parallax", Math.round(progress * 34) + "px");
+    heroSection.style.setProperty("--hero-fade", String(1 - progress * 0.22));
+  }
+  function scheduleHeroDepth() {
+    if (!heroFrame) heroFrame = requestAnimationFrame(updateHeroDepth);
+  }
+  window.addEventListener("scroll", scheduleHeroDepth, {passive:true});
+  window.addEventListener("resize", scheduleHeroDepth, {passive:true});
+  updateHeroDepth();
+}

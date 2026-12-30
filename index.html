@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261230-4">
+  <link rel="stylesheet" href="./styles.css?v=20261230-5">
   <title>Ramkumar R. — Software Engineer & AI Builder</title>
 </head>
 <body>
@@ -39,17 +39,32 @@
     </button>
   </header>
 
+  <nav class="chapter-rail" aria-label="Scroll through portfolio chapters">
+    <div class="chapter-rail-top"><span>SCROLL JOURNEY</span><strong id="chapterCounter">01 / 07</strong></div>
+    <div class="chapter-rail-list" id="chapterRailList">
+      <span class="chapter-rail-track" aria-hidden="true"><i id="chapterRailProgress"></i></span>
+      <a href="#home" data-chapter-link data-chapter-name="START" aria-current="location"><i></i><span>Start</span></a>
+      <a href="#flow" data-chapter-link data-chapter-name="FLOW"><i></i><span>How it works</span></a>
+      <a href="#work" data-chapter-link data-chapter-name="WORK"><i></i><span>Selected work</span></a>
+      <a href="#lab" data-chapter-link data-chapter-name="POLICY LAB"><i></i><span>Policy lab</span></a>
+      <a href="#capabilities" data-chapter-link data-chapter-name="SKILLS"><i></i><span>Capabilities</span></a>
+      <a href="#journey" data-chapter-link data-chapter-name="JOURNEY"><i></i><span>Journey</span></a>
+      <a href="#contact" data-chapter-link data-chapter-name="CONTACT"><i></i><span>Contact</span></a>
+    </div>
+  </nav>
+
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="#work">Selected work <span>01</span></a>
-    <a href="#lab">Interactive lab <span>02</span></a>
-    <a href="#capabilities">What I do <span>03</span></a>
-    <a href="#journey">My journey <span>04</span></a>
-    <a href="#contact">Contact <span>05</span></a>
+    <a href="#flow">System walkthrough <span>01</span></a>
+    <a href="#work">Selected work <span>02</span></a>
+    <a href="#lab">Interactive lab <span>03</span></a>
+    <a href="#capabilities">What I do <span>05</span></a>
+    <a href="#journey">My journey <span>06</span></a>
+    <a href="#contact">Contact <span>07</span></a>
     <p>SOFTWARE ENGINEERING · APPLIED AI · CHENNAI, INDIA</p>
   </nav>
 
   <main id="top">
-    <section class="hero-section">
+    <section class="hero-section" id="home">
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
@@ -94,7 +109,7 @@
       <div class="hero-bottom page-wrap">
         <span class="hero-bottom-note"><i></i> SCROLL TO EXPLORE</span>
         <span class="hero-bottom-line"></span>
-        <span class="hero-bottom-index">01 / 04</span>
+        <span class="hero-bottom-index">01 / 07</span>
       </div>
     </section>
 
@@ -111,10 +126,85 @@
       </div>
     </section>
 
+    <section class="flow-section" id="flow" aria-labelledby="flowTitle">
+      <div class="page-wrap">
+        <div class="flow-heading reveal-up">
+          <div>
+            <p class="section-eyebrow"><span>01</span> SCROLL-DRIVEN SYSTEM WALKTHROUGH</p>
+            <h2 id="flowTitle">One order.<br><em>Four deliberate steps.</em></h2>
+          </div>
+          <p>Follow the order contract behind Twiggy Genie. As you move down the page, the system map updates to show what happens, where the rules live and where human approval stays in control.</p>
+        </div>
+
+        <div class="flow-experience">
+          <div class="flow-steps" aria-label="Twiggy Genie order flow">
+            <button class="flow-step is-active" type="button" data-flow-step="0" aria-pressed="true">
+              <span class="flow-step-top"><i>01</i><b>INTERPRET</b><small>REQUEST</small></span>
+              <strong>Understand what the user wants.</strong>
+              <span>The agent translates natural language into a structured request. Preferences and restrictions are carried forward as explicit inputs.</span>
+              <span class="flow-step-cue">SCROLL OR SELECT <i>↘</i></span>
+            </button>
+            <button class="flow-step" type="button" data-flow-step="1" aria-pressed="false">
+              <span class="flow-step-top"><i>02</i><b>VALIDATE</b><small>POLICY ENGINE</small></span>
+              <strong>Let deterministic code make the decision.</strong>
+              <span><code>checkOrder(user, cart, rules)</code> checks diet, allergens, budget and ETA. Missing ingredient metadata fails closed.</span>
+              <span class="flow-step-cue">SCROLL OR SELECT <i>↘</i></span>
+            </button>
+            <button class="flow-step" type="button" data-flow-step="2" aria-pressed="false">
+              <span class="flow-step-top"><i>03</i><b>PREVIEW</b><small>FRESH STATE</small></span>
+              <strong>Bind approval to the exact cart.</strong>
+              <span>A short-lived, one-use confirmation is tied to the user, cart version, price, rules, profile, delivery location and ETA.</span>
+              <span class="flow-step-cue">SCROLL OR SELECT <i>↘</i></span>
+            </button>
+            <button class="flow-step" type="button" data-flow-step="3" aria-pressed="false">
+              <span class="flow-step-top"><i>04</i><b>CONFIRM</b><small>HUMAN CONTROL</small></span>
+              <strong>Keep the final action with the user.</strong>
+              <span>The model cannot call the placement tool. A separate customer confirmation precedes the transactional write.</span>
+              <span class="flow-step-cue">END OF FLOW <i>↗</i></span>
+            </button>
+          </div>
+
+          <aside class="flow-stage" id="flowStage" data-stage="0" aria-label="Animated system map for the selected order step">
+            <div class="flow-stage-header">
+              <span>TWIGGY GENIE <i>/</i> ORDER CONTRACT</span>
+              <span class="flow-stage-status"><i></i> LOCAL WALKTHROUGH</span>
+            </div>
+            <div class="flow-stage-progress" aria-hidden="true">
+              <i class="is-active"></i><i></i><i></i><i></i>
+            </div>
+            <div class="flow-node-grid">
+              <div class="flow-node is-active" data-flow-node="0">
+                <small>01 / INPUT</small><strong>Natural-language request</strong><span>Intent + saved preferences</span>
+              </div>
+              <div class="flow-node" data-flow-node="1">
+                <small>02 / DECISION</small><strong>Deterministic policy</strong><span>Diet · allergens · budget · ETA</span>
+              </div>
+              <div class="flow-node" data-flow-node="2">
+                <small>03 / STATE</small><strong>Fresh order preview</strong><span>Single-use confirmation snapshot</span>
+              </div>
+              <div class="flow-node" data-flow-node="3">
+                <small>04 / AUTHORITY</small><strong>Customer confirmation</strong><span>Explicit final action</span>
+              </div>
+              <span class="flow-connector flow-connector-a" aria-hidden="true"></span>
+              <span class="flow-connector flow-connector-b" aria-hidden="true"></span>
+              <span class="flow-connector flow-connector-c" aria-hidden="true"></span>
+            </div>
+            <div class="flow-stage-copy" id="flowStageCopy" aria-live="off">
+              <span id="flowStageCount">01 / 04 · REQUEST</span>
+              <h3 id="flowStageHeadline">Intent enters the system.</h3>
+              <p id="flowStageDescription">The model helps interpret the request. It does not own the policy decision.</p>
+            </div>
+            <div class="flow-stage-footer"><span id="flowStageFooter">WAITING FOR A STRUCTURED REQUEST</span><span>ILLUSTRATIVE · NOT A LIVE ORDER</span></div>
+          </aside>
+        </div>
+        <p class="flow-disclaimer">This is a scroll-linked explanation of the documented project architecture. It is not connected to the live Twiggy Genie service and does not create or place an order.</p>
+      </div>
+    </section>
+
     <section class="work-section section-space" id="work" aria-labelledby="workTitle">
       <div class="page-wrap">
         <div class="section-heading reveal-up">
-          <div><p class="section-eyebrow"><span>01</span> SELECTED WORK</p><h2 id="workTitle">Projects with<br><em>a point of view.</em></h2></div>
+          <div><p class="section-eyebrow"><span>02</span> SELECTED WORK</p><h2 id="workTitle">Projects with<br><em>a point of view.</em></h2></div>
           <div class="section-heading-side"><p>Different problems. Different tools. One consistent habit: make the important behaviour clear, testable and useful.</p><span class="section-side-note">4 FEATURED CASE STUDIES <i>↘</i></span></div>
         </div>
         <div class="project-filters reveal-up" id="projectFilters" role="group" aria-label="Filter featured projects">
@@ -133,7 +223,7 @@
       <div class="page-wrap">
         <div class="lab-heading reveal-up">
           <div>
-            <p class="section-eyebrow"><span>02</span> INTERACTIVE ENGINEERING / POLICY LAB</p>
+            <p class="section-eyebrow"><span>03</span> INTERACTIVE ENGINEERING / POLICY LAB</p>
             <h2 id="labTitle">Don't just read the code.<br><em>Challenge the rules.</em></h2>
           </div>
           <div class="lab-heading-copy">
@@ -184,14 +274,14 @@
 
     <section class="more-work-section">
       <div class="page-wrap more-work-inner">
-        <div class="more-work-heading reveal-up"><div><p class="section-eyebrow"><span>02</span> MORE IN THE WORKBENCH</p><h2>Still curious.<br><em>Always building.</em></h2></div><p>Smaller experiments and academic projects that shaped how I think about software, machine learning and product development.</p></div>
+        <div class="more-work-heading reveal-up"><div><p class="section-eyebrow"><span>04</span> MORE IN THE WORKBENCH</p><h2>Still curious.<br><em>Always building.</em></h2></div><p>Smaller experiments and academic projects that shaped how I think about software, machine learning and product development.</p></div>
         <div class="more-work-list" id="moreWorkList"></div>
       </div>
     </section>
 
     <section class="capabilities-section section-space" id="capabilities" aria-labelledby="capabilitiesTitle">
       <div class="page-wrap">
-        <div class="capabilities-heading reveal-up"><p class="section-eyebrow"><span>03</span> WHAT I BRING</p><h2 id="capabilitiesTitle">The tools change.<br><em>The thinking travels.</em></h2><p>My work sits at the intersection of application engineering, backend reliability and applied intelligence.</p></div>
+        <div class="capabilities-heading reveal-up"><p class="section-eyebrow"><span>05</span> WHAT I BRING</p><h2 id="capabilitiesTitle">The tools change.<br><em>The thinking travels.</em></h2><p>My work sits at the intersection of application engineering, backend reliability and applied intelligence.</p></div>
         <div class="capability-grid">
           <article class="capability-card capability-feature reveal-up"><div class="capability-index">A / BUILD</div><div class="capability-icon">↗</div><h3>Product & backend engineering</h3><p>Building the APIs, data models and application flows that make products work from request to result.</p><div class="skill-tags"><span>Python</span><span>Node.js</span><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Supabase</span></div></article>
           <article class="capability-card reveal-up" data-delay="90"><div class="capability-index">B / APPLY</div><div class="capability-icon">✳</div><h3>Applied AI & machine learning</h3><p>Connecting models to real workflows with retrieval, structured outputs, computer vision and evaluation.</p><div class="skill-tags"><span>PyTorch</span><span>scikit-learn</span><span>LLM APIs</span><span>MCP</span><span>OpenCV</span><span>YOLOv8</span></div></article>
@@ -203,7 +293,7 @@
 
     <section class="journey-section section-space" id="journey" aria-labelledby="journeyTitle">
       <div class="page-wrap journey-layout">
-        <div class="journey-intro reveal-up"><p class="section-eyebrow"><span>04</span> THE JOURNEY</p><h2 id="journeyTitle">Built through<br><em>doing the work.</em></h2><p>My experience comes from internships, collaborative academic work and independent projects — with a steady focus on learning by building.</p><a class="text-link" href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a></div>
+        <div class="journey-intro reveal-up"><p class="section-eyebrow"><span>06</span> THE JOURNEY</p><h2 id="journeyTitle">Built through<br><em>doing the work.</em></h2><p>My experience comes from internships, collaborative academic work and independent projects — with a steady focus on learning by building.</p><a class="text-link" href="https://www.linkedin.com/in/ram-kumar-r-01951636a/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a></div>
         <div class="journey-timeline">
           <article class="journey-entry reveal-up"><div class="journey-date">JUN 2024 — AUG 2024</div><div class="journey-marker"></div><div class="journey-body"><span>INTERNSHIP / CHENNAI</span><h3>EDGEMATRIX Inc.</h3><strong>AI / ML Engineer Intern</strong><p>Worked on inference-pipeline improvements, model execution flow, dataset preparation and evaluation workflows, with attention to latency and repeatability.</p></div></article>
           <article class="journey-entry reveal-up" data-delay="100"><div class="journey-date">JAN 2024 — MAY 2024</div><div class="journey-marker"></div><div class="journey-body"><span>ACADEMIC / COLLABORATIVE WORK</span><h3>AI Lab — MIT, Anna University</h3><strong>Project Lead</strong><p>Coordinated a small team exploring computer-vision and language-model projects, model evaluation, medical-image analysis and practical ML workflows.</p></div></article>
@@ -219,7 +309,7 @@
       <div class="page-wrap contact-layout">
         <div class="contact-copy-column">
           <p class="contact-kicker reveal-up"><span class="contact-kicker-dot"></span> OPEN TO SOFTWARE / BACKEND / APPLIED AI ROLES</p>
-          <p class="contact-overline reveal-up">05 / THE NEXT BUILD STARTS HERE</p>
+          <p class="contact-overline reveal-up">07 / THE NEXT BUILD STARTS HERE</p>
           <h2 class="contact-title reveal-up" id="contactTitle">Let's make<br>work that <em>matters.</em></h2>
           <p class="contact-copy reveal-up">Looking for a developer who thinks beyond the interface? I enjoy turning complex requirements into clear APIs, reliable workflows and useful AI-powered products. Let's talk about what your team is building.</p>
           <div class="contact-proof reveal-up"><span class="contact-proof-icon">✳</span><span><strong>Curious by default.</strong><small>Ready to learn, contribute and own the details.</small></span></div>
@@ -258,6 +348,6 @@
 
   <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle"><div class="case-dialog-inner" id="caseDialogInner"></div></dialog>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <script src="./app.js?v=20261230-4" defer></script>
+  <script src="./app.js?v=20261230-5" defer></script>
 </body>
 </html>
