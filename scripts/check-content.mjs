@@ -46,5 +46,6 @@ assert.ok(css.includes("background:linear-gradient(145deg,rgba(20,32,51,.98)"), 
 
 assert.ok(html.includes('id="flow"') && html.includes('data-flow-step="0"'), "Scroll-synced order walkthrough is required");
 assert.ok(html.includes('data-chapter-link') && html.includes('id="chapterRailProgress"'), "Persistent chapter navigation is required");
+assert.ok(html.includes('<a href="#flow">How it works</a>'), "Desktop navigation must include the guided flow section");
 assert.ok(js.includes("function setFlowStep") && js.includes("function updateChapterRail"), "Guided scroll interactions must be initialized");
 assert.ok(css.includes(".chapter-rail") && css.includes(".flow-stage") && css.includes("prefers-reduced-motion"), "Guided scroll styles and reduced-motion fallback are required");
