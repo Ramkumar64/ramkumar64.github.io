@@ -33,13 +33,13 @@ assert.ok(js.includes("Ingredient metadata") && js.includes("Allergen policy") &
 assert.ok(html.includes("contact-channel-icon") && html.includes("contact-icon-linkedin") && html.includes("contact-icon-github"), "Contact channel icons are required");
 assert.ok(css.includes(".contact-channel-email") && css.includes(".contact-channel-text strong"), "High-contrast contact cards are required");
 assert.ok(html.includes('href="#lab"'), "Policy lab must be reachable from navigation");
-assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-5"), "V4 assets must use fresh cache keys");
+assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-6"), "V4 assets must use fresh cache keys");
 
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
 
 assert.ok(html.includes('theme-color" content="#080d17"'), "Futuristic dark browser theme color is required");
-assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-5"), "V4 guided-scroll assets must use fresh cache keys");
+assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-6"), "V4 guided-scroll assets must use fresh cache keys");
 assert.ok(css.includes("--paper:#080d17") && css.includes("--orange:#9b87ff"), "Midnight/electric visual system is required");
 assert.ok(css.includes("filter:blur(9px)") && css.includes("translate3d(0,52px,0)"), "Cinematic sliding scroll reveals are required");
 assert.ok(css.includes("background:linear-gradient(145deg,rgba(20,32,51,.98)"), "Project cards must use the dark glass visual system");
