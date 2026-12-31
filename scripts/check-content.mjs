@@ -54,7 +54,8 @@ assert.ok(html.includes("styles.css?v=20261231-1") && html.includes("app.js?v=20
 assert.ok(!js.includes('button.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});'), "Selecting a walkthrough card must not force a scroll jump");
 assert.ok(css.includes(".flow-step{\n  min-height:0;") && css.includes(".flow-stage{\n  position:relative;"), "Walkthrough must use compact steps and a non-sticky stage");
 assert.ok(readme.includes("native and continuous"), "README must describe continuous non-pinned scrolling");
-\nassert.ok(html.includes('id="nextChapterNudge"') && html.includes('id="nextChapterName"'), "Next chapter navigation is required");
+
+assert.ok(html.includes('id="nextChapterNudge"') && html.includes('id="nextChapterName"'), "Next chapter navigation is required");
 assert.ok(js.includes("const nextChapterNudge") && js.includes("nextChapterNudge.href = nextLink.getAttribute"), "Next chapter cue must track the active section");
 assert.ok(readme.includes("warm white surfaces") && readme.includes("Next chapter cue"), "README must describe the bright guided theme");
 assert.ok(css.includes(".next-chapter-nudge") && css.includes("color-scheme:light"), "Bright theme and next-step navigation styles are required");
