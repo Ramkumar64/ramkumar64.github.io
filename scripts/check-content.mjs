@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 
-for (const file of ["index.html", "styles.css", "app.js", "favicon.svg"]) {
+for (const file of ["index.html", "styles.css", "app.js", "favicon.svg", "README.md"]) {
   assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `Missing ${file}`);
 }
 for (const id of ["work", "capabilities", "journey", "contact", "projectsGrid", "caseDialog", "heroCanvas"]) {
