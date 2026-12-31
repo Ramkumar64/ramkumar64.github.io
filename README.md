@@ -1,37 +1,38 @@
 # Ramkumar R. — Software Engineer & AI Builder
 
-A responsive, dark-cinematic portfolio for GitHub Pages, designed as a guided engineering walkthrough rather than a static project list. The experience includes a persistent chapter navigator, a scroll-synced architecture story, interactive case studies, a deterministic policy lab, project filters, pointer micro-interactions and reduced-motion support.
+A bright, recruiter-friendly portfolio for GitHub Pages, built as a guided engineering walkthrough rather than a static project list. The visual system uses warm white surfaces, confident navy typography and cobalt, teal and violet accents. It includes a visible chapter navigator, a scroll-aware "Next chapter" cue, a continuous architecture walkthrough, interactive case studies, a deterministic policy lab, project filters and responsive micro-interactions.
 
 ## Run locally
 
-No build step or package installation is required. Open `index.html` directly, or run:
+No build step or package installation is required. Open \`index.html\` directly, or run:
 
-```bash
+\`\`\`bash
 python -m http.server 8000
-```
+\`\`\`
 
-Then visit `http://localhost:8000`.
+Then visit \`http://localhost:8000\`.
 
 Run the repository's static checks with:
 
-```bash
+\`\`\`bash
 npm test
-```
+\`\`\`
 
 ## Files
 
-- `index.html` — semantic page structure, chapter navigation, metadata and content.
-- `styles.css` — dark visual system, responsive layout, scroll choreography and reduced-motion support.
-- `app.js` — project content, chapter tracking, scroll-synced order walkthrough, filters, case-study dialogs, pointer interactions, canvas animation and policy lab.
-- `favicon.svg` — site mark.
-- `scripts/check-content.mjs` — static content and source checks.
+- \`index.html\` — semantic page structure, chapter navigation, metadata and content.
+- \`styles.css\` — bright visual system, responsive layout, section transitions and reduced-motion support.
+- \`app.js\` — project content, chapter tracking, next-chapter navigation, scroll-synced order walkthrough, filters, case-study dialogs, pointer interactions, canvas animation and policy lab.
+- \`favicon.svg\` — site mark.
+- \`scripts/check-content.mjs\` — static content and source checks.
 
 ## Interaction notes
 
-- The chapter rail tracks the visitor's position and links to the main page sections. Scrolling remains native and continuous: the walkthrough has no sticky/pinned stage, full-screen step cards, scroll snapping or automatic scroll-to-step behavior.
-- The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is an illustrative explanation only; it does not call the project backend or create an order.
+- The chapter rail tracks the active section and links to the main page sections. The floating Next chapter cue updates as the reader moves down the page and always points to the next section (or back to the beginning at the end).
+- Scrolling remains native and continuous: there is no scroll snapping, page hijacking, pinned walkthrough panel or automatic scroll-to-step behavior.
+- The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is illustrative only; it does not call the project backend or create an order.
 - The Policy Lab is a client-side simulation using fixed sample scenarios. It never calls the live service.
-- All scroll and ambient motion has a reduced-motion fallback.
+- Motion respects the visitor's reduced-motion preference.
 
 ## Project accuracy
 
@@ -47,4 +48,4 @@ Project summaries are intentionally bounded to the source and work described:
 
 ## Deployment
 
-The site is a static GitHub Pages build. Review the live URL and outbound links after publishing. No runtime server or API key is required for the portfolio itself.
+The site is a static GitHub Pages build. No runtime server or API key is required for the portfolio itself.

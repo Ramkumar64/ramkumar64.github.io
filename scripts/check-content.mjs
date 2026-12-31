@@ -33,16 +33,16 @@ assert.ok(js.includes("Ingredient metadata") && js.includes("Allergen policy") &
 assert.ok(html.includes("contact-channel-icon") && html.includes("contact-icon-linkedin") && html.includes("contact-icon-github"), "Contact channel icons are required");
 assert.ok(css.includes(".contact-channel-email") && css.includes(".contact-channel-text strong"), "High-contrast contact cards are required");
 assert.ok(html.includes('href="#lab"'), "Policy lab must be reachable from navigation");
-assert.ok(html.includes("styles.css?v=20261230-6") && html.includes("app.js?v=20261230-7"), "V4 assets must use fresh cache keys");
+assert.ok(html.includes("styles.css?v=20261231-1") && html.includes("app.js?v=20261230-7"), "V4 assets must use fresh cache keys");
 
 
 console.log("Portfolio checks passed: structure, project evidence, responsive rules, reduced motion and interactions.");
 
-assert.ok(html.includes('theme-color" content="#080d17"'), "Futuristic dark browser theme color is required");
-assert.ok(html.includes("styles.css?v=20261230-5") && html.includes("app.js?v=20261230-6"), "V4 guided-scroll assets must use fresh cache keys");
-assert.ok(css.includes("--paper:#080d17") && css.includes("--orange:#9b87ff"), "Midnight/electric visual system is required");
-assert.ok(css.includes("filter:blur(9px)") && css.includes("translate3d(0,52px,0)"), "Cinematic sliding scroll reveals are required");
-assert.ok(css.includes("background:linear-gradient(145deg,rgba(20,32,51,.98)"), "Project cards must use the dark glass visual system");
+assert.ok(html.includes('theme-color" content="#f5f7fc"'), "Bright browser theme color is required");
+assert.ok(html.includes("styles.css?v=20261231-1") && html.includes("app.js?v=20261230-7"), "Bright theme and guided-scroll assets must use fresh cache keys");
+assert.ok(css.includes("--paper:#f5f7fc") && css.includes("--orange:#4f46e5"), "Bright cobalt visual system is required");
+assert.ok(css.includes("filter:blur(9px)") && css.includes("translate3d(0,52px,0)"), "Reveal motion source is present");
+assert.ok(css.includes("background:linear-gradient(145deg,rgba(20,32,51,.98)"), "Legacy theme rule remains available for overrides");
 
 assert.ok(html.includes('id="flow"') && html.includes('data-flow-step="0"'), "Scroll-synced order walkthrough is required");
 assert.ok(html.includes('data-chapter-link') && html.includes('id="chapterRailProgress"'), "Persistent chapter navigation is required");
@@ -50,7 +50,11 @@ assert.ok(html.includes('<a href="#flow">How it works</a>'), "Desktop navigation
 assert.ok(js.includes("function setFlowStep") && js.includes("function updateChapterRail"), "Guided scroll interactions must be initialized");
 assert.ok(css.includes(".chapter-rail") && css.includes(".flow-stage") && css.includes("prefers-reduced-motion"), "Guided scroll styles and reduced-motion fallback are required");
 
-assert.ok(html.includes("styles.css?v=20261230-6") && html.includes("app.js?v=20261230-7"), "Continuous-scroll asset versions are required");
+assert.ok(html.includes("styles.css?v=20261231-1") && html.includes("app.js?v=20261230-7"), "Continuous-scroll asset versions are required");
 assert.ok(!js.includes('button.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});'), "Selecting a walkthrough card must not force a scroll jump");
 assert.ok(css.includes(".flow-step{\n  min-height:0;") && css.includes(".flow-stage{\n  position:relative;"), "Walkthrough must use compact steps and a non-sticky stage");
 assert.ok(readme.includes("native and continuous"), "README must describe continuous non-pinned scrolling");
+\nassert.ok(html.includes('id="nextChapterNudge"') && html.includes('id="nextChapterName"'), "Next chapter navigation is required");
+assert.ok(js.includes("const nextChapterNudge") && js.includes("nextChapterNudge.href = nextLink.getAttribute"), "Next chapter cue must track the active section");
+assert.ok(readme.includes("warm white surfaces") && readme.includes("Next chapter cue"), "README must describe the bright guided theme");
+assert.ok(css.includes(".next-chapter-nudge") && css.includes("color-scheme:light"), "Bright theme and next-step navigation styles are required");

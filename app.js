@@ -604,6 +604,11 @@ setFlowStep(0);
 const chapterLinks = [...document.querySelectorAll("[data-chapter-link]")];
 const chapterCounter = document.getElementById("chapterCounter");
 const chapterRailProgress = document.getElementById("chapterRailProgress");
+const nextChapterNudge = document.getElementById("nextChapterNudge");
+const nextChapterName = document.getElementById("nextChapterName");
+const nextChapterKicker = document.getElementById("nextChapterKicker");
+const nextChapterArrow = document.getElementById("nextChapterArrow");
+const nextChapterProgress = document.getElementById("nextChapterProgress");
 const chapterTargets = chapterLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
 let chapterFrame = 0;
 
@@ -625,6 +630,18 @@ function updateChapterRail() {
   }
   if (chapterRailProgress) {
     chapterRailProgress.style.height = (chapterLinks.length > 1 ? activeIndex / (chapterLinks.length - 1) * 100 : 0) + "%";
+  }
+  const nextIndex = activeIndex + 1 < chapterLinks.length ? activeIndex + 1 : 0;
+  const nextLink = chapterLinks[nextIndex];
+  const isLastChapter = activeIndex === chapterLinks.length - 1;
+  if (nextChapterNudge && nextLink) {
+    nextChapterNudge.href = nextLink.getAttribute("href");
+    nextChapterNudge.setAttribute("aria-label", isLastChapter ? "Back to the beginning" : "Continue to " + (nextLink.querySelector("span")?.textContent.trim() || "next chapter"));
+    if (nextChapterName) nextChapterName.textContent = isLastChapter ? "Back to the beginning" : nextLink.querySelector("span")?.textContent.trim() || "Next section";
+    if (nextChapterKicker) nextChapterKicker.textContent = isLastChapter ? "JOURNEY COMPLETE" : "NEXT CHAPTER";
+    if (nextChapterArrow) nextChapterArrow.textContent = isLastChapter ? "↑" : "↓";
+    if (nextChapterProgress) nextChapterProgress.style.width = ((activeIndex + 1) / chapterLinks.length * 100) + "%";
+    nextChapterNudge.classList.toggle("is-last", isLastChapter);
   }
 }
 function scheduleChapterRail() {
