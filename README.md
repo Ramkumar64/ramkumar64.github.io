@@ -1,42 +1,32 @@
 # Ramkumar R. — Software Engineer & AI Builder
 
-A bright, recruiter-friendly portfolio for GitHub Pages, built as a guided engineering walkthrough rather than a static project list. The visual system uses warm white surfaces, confident navy typography and cobalt, teal and violet accents. It includes a visible chapter navigator, a scroll-aware "Next chapter" cue, a continuous architecture walkthrough, interactive case studies, a deterministic policy lab, project filters and responsive micro-interactions.
+A bright, recruiter-friendly portfolio for GitHub Pages, built as a guided engineering walkthrough rather than a static project list. The visual system uses warm white surfaces, confident navy typography and cobalt, teal and violet accents. It includes continuous native scrolling, a context-aware next-chapter cue, interactive case studies, a deterministic policy lab and project filters.
 
 ## Run locally
 
-No build step or package installation is required. Open \`index.html\` directly, or run:
+No build step or package installation is required. Open `index.html` directly, or run:
 
-\`\`\`bash
+```bash
 python -m http.server 8000
-\`\`\`
+```
 
-Then visit \`http://localhost:8000\`.
+Then visit `http://localhost:8000`.
 
-Run the repository's static checks with:
+Run static source checks with:
 
-\`\`\`bash
+```bash
 npm test
-\`\`\`
-
-## Files
-
-- \`index.html\` — semantic page structure, chapter navigation, metadata and content.
-- \`styles.css\` — bright visual system, responsive layout, section transitions and reduced-motion support.
-- \`app.js\` — project content, chapter tracking, next-chapter navigation, scroll-synced order walkthrough, filters, case-study dialogs, pointer interactions, canvas animation and policy lab.
-- \`favicon.svg\` — site mark.
-- \`scripts/check-content.mjs\` — static content and source checks.
+```
 
 ## Interaction notes
 
-- The chapter rail tracks the active section and links to the main page sections. The floating Next chapter cue updates as the reader moves down the page and always points to the next section (or back to the beginning at the end).
-- Scrolling remains native and continuous: there is no scroll snapping, page hijacking, pinned walkthrough panel or automatic scroll-to-step behavior.
-- The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is illustrative only; it does not call the project backend or create an order.
-- The Policy Lab is a client-side simulation using fixed sample scenarios. It never calls the live service.
+- The large side chapter panel has been removed. The slim top progress line and floating Next chapter control provide navigation without covering the page.
+- Scrolling stays native and continuous, with gentle fade/lift reveals. There is no scroll snapping, page hijacking or pinned presentation panel.
+- The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is illustrative only and does not call the project backend or create an order.
+- The certificates section is ready for certificate images/PDFs. Once credentials are supplied, it becomes a horizontal snap gallery with touch swipe, keyboard access and previous/next controls.
 - Motion respects the visitor's reduced-motion preference.
 
 ## Project accuracy
-
-Project summaries are intentionally bounded to the source and work described:
 
 - Twiggy Genie: 68 deterministic tests and 8/8 required MCP tools in the documented production smoke test; the formal LLM intent evaluation is not claimed as complete. ETA is heuristic and order progression is simulated.
 - Unipay: a simulated multi-currency wallet; it is not connected to banks, payment gateways or live FX.

@@ -600,63 +600,130 @@ if ("IntersectionObserver" in window && !reducedMotion && flowStepButtons.length
 }
 setFlowStep(0);
 
-// A compact chapter rail keeps the long page legible and navigable.
-const chapterLinks = [...document.querySelectorAll("[data-chapter-link]")];
-const chapterCounter = document.getElementById("chapterCounter");
-const chapterRailProgress = document.getElementById("chapterRailProgress");
+// Context-aware next chapter navigation; the bulky side rail was removed.
 const nextChapterNudge = document.getElementById("nextChapterNudge");
 const nextChapterName = document.getElementById("nextChapterName");
 const nextChapterKicker = document.getElementById("nextChapterKicker");
 const nextChapterArrow = document.getElementById("nextChapterArrow");
 const nextChapterProgress = document.getElementById("nextChapterProgress");
-const chapterTargets = chapterLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+const chapterDefinitions = [
+  {href:"#home",label:"Start"},
+  {href:"#flow",label:"How it works"},
+  {href:"#work",label:"Selected work"},
+  {href:"#lab",label:"Policy lab"},
+  {href:"#capabilities",label:"Capabilities"},
+  {href:"#journey",label:"Journey"},
+  {href:"#contact",label:"Contact"}
+];
 let chapterFrame = 0;
 
-function updateChapterRail() {
+function getChapterStops() {
+  const stops = [...chapterDefinitions];
+  if (certificateItems.length) stops.splice(4,0,{href:"#certificates",label:"Certificates"});
+  return stops.map(item => ({...item,target:document.querySelector(item.href)})).filter(item => item.target);
+}
+function updateNextChapter() {
   chapterFrame = 0;
-  if (!chapterLinks.length || !chapterTargets.length) return;
+  const stops = getChapterStops();
+  if (!stops.length || !nextChapterNudge) return;
   const pivot = Math.min(window.innerHeight * 0.43, 360);
   let activeIndex = 0;
-  chapterTargets.forEach((target, index) => {
-    if (target.getBoundingClientRect().top <= pivot) activeIndex = index;
+  stops.forEach((item,index) => {
+    if (item.target.getBoundingClientRect().top <= pivot) activeIndex = index;
   });
-  chapterLinks.forEach((link, index) => {
-    const active = index === activeIndex;
-    if (active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-  if (chapterCounter) {
-    chapterCounter.textContent = String(activeIndex + 1).padStart(2,"0") + " / " + String(chapterLinks.length).padStart(2,"0");
-  }
-  if (chapterRailProgress) {
-    chapterRailProgress.style.height = (chapterLinks.length > 1 ? activeIndex / (chapterLinks.length - 1) * 100 : 0) + "%";
-  }
-  const nextIndex = activeIndex + 1 < chapterLinks.length ? activeIndex + 1 : 0;
-  const nextLink = chapterLinks[nextIndex];
-  const isLastChapter = activeIndex === chapterLinks.length - 1;
-  if (nextChapterNudge && nextLink) {
-    nextChapterNudge.href = nextLink.getAttribute("href");
-    nextChapterNudge.setAttribute("aria-label", isLastChapter ? "Back to the beginning" : "Continue to " + (nextLink.querySelector("span")?.textContent.trim() || "next chapter"));
-    if (nextChapterName) nextChapterName.textContent = isLastChapter ? "Back to the beginning" : nextLink.querySelector("span")?.textContent.trim() || "Next section";
-    if (nextChapterKicker) nextChapterKicker.textContent = isLastChapter ? "JOURNEY COMPLETE" : "NEXT CHAPTER";
-    if (nextChapterArrow) nextChapterArrow.textContent = isLastChapter ? "↑" : "↓";
-    if (nextChapterProgress) nextChapterProgress.style.width = ((activeIndex + 1) / chapterLinks.length * 100) + "%";
-    nextChapterNudge.classList.toggle("is-last", isLastChapter);
-  }
+  const isLast = activeIndex === stops.length - 1;
+  const next = stops[isLast ? 0 : activeIndex + 1];
+  nextChapterNudge.href = next.href;
+  nextChapterNudge.setAttribute("aria-label",isLast ? "Back to the beginning" : "Continue to " + next.label);
+  if (nextChapterName) nextChapterName.textContent = isLast ? "Back to the beginning" : next.label;
+  if (nextChapterKicker) nextChapterKicker.textContent = isLast ? "JOURNEY COMPLETE" : "NEXT CHAPTER";
+  if (nextChapterArrow) nextChapterArrow.textContent = isLast ? "↑" : "↓";
+  if (nextChapterProgress) nextChapterProgress.style.width = ((activeIndex + 1) / stops.length * 100) + "%";
+  nextChapterNudge.classList.toggle("is-last",isLast);
 }
-function scheduleChapterRail() {
-  if (!chapterFrame) chapterFrame = requestAnimationFrame(updateChapterRail);
+function scheduleNextChapter() {
+  if (!chapterFrame) chapterFrame = requestAnimationFrame(updateNextChapter);
 }
-window.addEventListener("scroll", scheduleChapterRail, {passive:true});
-window.addEventListener("resize", scheduleChapterRail, {passive:true});
-chapterLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    const target = document.querySelector(link.getAttribute("href"));
-    target?.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"start"});
-  });
-});
-updateChapterRail();
+window.addEventListener("scroll",scheduleNextChapter,{passive:true});
+window.addEventListener("resize",scheduleNextChapter,{passive:true});
 
+// Certificate gallery. Files are added here after the user supplies them.
+// PDF certificates get a first-page preview image and retain the original PDF link.
+const certificateItems = [];
+const certificateSection = document.getElementById("certificates");
+const certificateTrack = document.getElementById("certificateTrack");
+const certificateCounter = document.getElementById("certificateCounter");
+const certificatePrev = document.getElementById("certificatePrev");
+const certificateNext = document.getElementById("certificateNext");
+
+function escapeCertificateText(value) {
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+function updateCertificateControls() {
+  if (!certificateTrack || !certificateItems.length) return;
+  const card = certificateTrack.querySelector(".certificate-card");
+  const gap = 20;
+  const stride = card ? card.getBoundingClientRect().width + gap : 1;
+  const current = Math.min(certificateItems.length - 1,Math.max(0,Math.round(certificateTrack.scrollLeft / stride)));
+  if (certificateCounter) certificateCounter.textContent = String(current + 1).padStart(2,"0") + " / " + String(certificateItems.length).padStart(2,"0");
+  if (certificatePrev) certificatePrev.disabled = current === 0;
+  if (certificateNext) certificateNext.disabled = current >= certificateItems.length - 1;
+}
+function addCertificateNavLink() {
+  const desktop = document.querySelector(".desktop-nav");
+  const mobile = document.querySelector(".mobile-nav");
+  if (desktop && !desktop.querySelector('[data-certificate-nav]')) {
+    const contact = desktop.querySelector('a[href="#contact"]');
+    const link = document.createElement("a");
+    link.href = "#certificates";link.textContent = "Certificates";link.dataset.certificateNav = "true";
+    if (contact) desktop.insertBefore(link,contact); else desktop.append(link);
+  }
+  if (mobile && !mobile.querySelector('[data-certificate-nav]')) {
+    const contact = mobile.querySelector('a[href="#contact"]');
+    const link = document.createElement("a");
+    link.href = "#certificates";link.dataset.certificateNav = "true";
+    link.innerHTML = 'Certificates <span>06</span>';
+    if (contact) mobile.insertBefore(link,contact); else mobile.append(link);
+  }
+}
+function renderCertificates() {
+  if (!certificateSection || !certificateTrack || !certificateItems.length) return;
+  certificateSection.hidden = false;
+  certificateTrack.innerHTML = certificateItems.map((item,index) => {
+    const title = escapeCertificateText(item.title);
+    const issuer = escapeCertificateText(item.issuer);
+    const date = escapeCertificateText(item.date);
+    const preview = escapeCertificateText(item.preview);
+    const file = escapeCertificateText(item.file || item.preview);
+    const credentialId = item.credentialId ? '<small class="certificate-id">ID · ' + escapeCertificateText(item.credentialId) + '</small>' : "";
+    return '<a class="certificate-card" href="' + file + '" target="_blank" rel="noreferrer" aria-label="Open certificate: ' + title + '">' +
+      '<div class="certificate-preview"><img src="' + preview + '" alt="' + title + ' certificate preview" loading="lazy"><span class="certificate-open">VIEW CERTIFICATE ↗</span></div>' +
+      '<div class="certificate-card-info"><span class="certificate-index">CREDENTIAL ' + String(index + 1).padStart(2,"0") + '</span><h3>' + title + '</h3><p>' + issuer + '</p><div class="certificate-meta"><span>' + date + '</span>' + credentialId + '</div></div></a>';
+  }).join("");
+  addCertificateNavLink();
+  observeReveals(certificateSection.querySelectorAll(".reveal-up"));
+  updateCertificateControls();
+  if (certificateSection.dataset.numbered !== "true") {
+    const capabilityNumber = document.querySelector("#capabilities .section-eyebrow span");
+    const journeyNumber = document.querySelector("#journey .section-eyebrow span");
+    const contactNumber = document.querySelector(".contact-overline");
+    if (capabilityNumber) capabilityNumber.textContent = "06";
+    if (journeyNumber) journeyNumber.textContent = "07";
+    if (contactNumber) contactNumber.textContent = "08 / THE NEXT BUILD STARTS HERE";
+    certificateSection.dataset.numbered = "true";
+  }
+}
+certificatePrev?.addEventListener("click",() => {
+  certificateTrack.scrollBy({left:-certificateTrack.clientWidth * .82,behavior:reducedMotion ? "auto" : "smooth"});
+});
+certificateNext?.addEventListener("click",() => {
+  certificateTrack.scrollBy({left:certificateTrack.clientWidth * .82,behavior:reducedMotion ? "auto" : "smooth"});
+});
+certificateTrack?.addEventListener("scroll",() => requestAnimationFrame(updateCertificateControls),{passive:true});
+renderCertificates();
+updateNextChapter();
 // Gentle hero depth tied to page progress; no scroll-jacking or forced snapping.
 const heroSection = document.querySelector(".hero-section");
 if (heroSection && !reducedMotion) {

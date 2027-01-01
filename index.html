@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261231-1">
+  <link rel="stylesheet" href="./styles.css?v=20270101-1">
   <title>Ramkumar R. — Software Engineer & AI Builder</title>
 </head>
 <body>
@@ -39,20 +39,6 @@
       <span></span><span></span>
     </button>
   </header>
-
-  <nav class="chapter-rail" aria-label="Scroll through portfolio chapters">
-    <div class="chapter-rail-top"><span>SCROLL JOURNEY</span><strong id="chapterCounter">01 / 07</strong></div>
-    <div class="chapter-rail-list" id="chapterRailList">
-      <span class="chapter-rail-track" aria-hidden="true"><i id="chapterRailProgress"></i></span>
-      <a href="#home" data-chapter-link data-chapter-name="START" aria-current="location"><i></i><span>Start</span></a>
-      <a href="#flow" data-chapter-link data-chapter-name="FLOW"><i></i><span>How it works</span></a>
-      <a href="#work" data-chapter-link data-chapter-name="WORK"><i></i><span>Selected work</span></a>
-      <a href="#lab" data-chapter-link data-chapter-name="POLICY LAB"><i></i><span>Policy lab</span></a>
-      <a href="#capabilities" data-chapter-link data-chapter-name="SKILLS"><i></i><span>Capabilities</span></a>
-      <a href="#journey" data-chapter-link data-chapter-name="JOURNEY"><i></i><span>Journey</span></a>
-      <a href="#contact" data-chapter-link data-chapter-name="CONTACT"><i></i><span>Contact</span></a>
-    </div>
-  </nav>
 
   <a class="next-chapter-nudge" id="nextChapterNudge" href="#flow" aria-label="Continue to How it works">
     <span class="next-chapter-kicker"><i></i><span id="nextChapterKicker">NEXT CHAPTER</span></span>
@@ -287,6 +273,29 @@
       </div>
     </section>
 
+    <section class="certificates-section" id="certificates" aria-labelledby="certificatesTitle" hidden>
+      <div class="page-wrap">
+        <div class="certificates-heading reveal-up">
+          <div>
+            <p class="section-eyebrow"><span>05</span> CERTIFICATES & CREDENTIALS</p>
+            <h2 id="certificatesTitle">Learning, made<br><em>visible.</em></h2>
+          </div>
+          <p>Selected certifications, training and credentials. Swipe through the collection or open a certificate to view the full document.</p>
+        </div>
+        <div class="certificates-toolbar">
+          <span class="certificate-count" id="certificateCounter">01 / 00</span>
+          <div class="certificate-controls">
+            <button type="button" id="certificatePrev" aria-label="Previous certificate" disabled>←</button>
+            <button type="button" id="certificateNext" aria-label="Next certificate" disabled>→</button>
+          </div>
+        </div>
+        <div class="certificate-viewport">
+          <div class="certificate-track" id="certificateTrack" role="region" aria-label="Swipeable certificate gallery" tabindex="0"></div>
+        </div>
+        <p class="certificate-hint">SWIPE OR SCROLL HORIZONTALLY TO EXPLORE <span>↔</span></p>
+      </div>
+    </section>
+
     <section class="capabilities-section section-space" id="capabilities" aria-labelledby="capabilitiesTitle">
       <div class="page-wrap">
         <div class="capabilities-heading reveal-up"><p class="section-eyebrow"><span>05</span> WHAT I BRING</p><h2 id="capabilitiesTitle">The tools change.<br><em>The thinking travels.</em></h2><p>My work sits at the intersection of application engineering, backend reliability and applied intelligence.</p></div>
@@ -356,6 +365,6 @@
 
   <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle"><div class="case-dialog-inner" id="caseDialogInner"></div></dialog>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <script src="./app.js?v=20261230-7" defer></script>
+  <script src="./app.js?v=20270101-1" defer></script>
 </body>
 </html>
