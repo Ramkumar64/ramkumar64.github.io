@@ -45,5 +45,5 @@ assert.ok(html.includes('id="certificateTrack"') && html.includes('id="certifica
 assert.ok(js.includes("const certificateItems = [];") && js.includes("function renderCertificates") && js.includes("certificateTrack.scrollBy"), "Certificate gallery rendering and controls are required");
 assert.ok(css.includes(".certificate-track") && css.includes("scroll-snap-type:x mandatory") && css.includes("touch-action:pan-x pan-y"), "Certificate gallery must support touch swipe and scroll snapping");
 assert.ok(css.includes("scroll-behavior:smooth") && css.includes("transition:opacity .68s"), "Smooth native scrolling and soft section transitions are required");
-assert.ok(readme.includes("bulky side chapter panel has been removed") && readme.includes("horizontal snap gallery"), "README must document the navigation and certificates gallery");
+assert.ok(readme.includes("large side chapter panel has been removed") && readme.includes("horizontal snap gallery"), "README must document the navigation and certificates gallery");
 console.log("Portfolio checks passed: content, bright theme, native scroll, navigation and certificate gallery.");
