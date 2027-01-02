@@ -1436,3 +1436,13 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header,82px) + 18px)}
   .certificate-card,.certificate-controls button,.certificate-open{transition:none!important}
   .certificate-track{scroll-behavior:auto}
 }
+
+/* V8: leave enough runway for the final certificate to snap into view. */
+.certificate-track{
+  padding-right:max(32px,calc(100% - clamp(295px,37vw,430px) - 4px));
+}
+@media(max-width:760px){
+  .certificate-track{
+    padding-right:max(19px,calc(100% - min(84vw,370px) - 4px));
+  }
+}
