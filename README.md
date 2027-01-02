@@ -23,7 +23,7 @@ npm test
 - The large side chapter panel has been removed. The slim top progress line and floating Next chapter control provide navigation without covering the page.
 - Scrolling stays native and continuous, with gentle fade/lift reveals. There is no scroll snapping, page hijacking or pinned presentation panel.
 - The Twiggy Genie order walkthrough updates its system map as each step enters the reading area. It is illustrative only and does not call the project backend or create an order.
-- The certificates section is ready for certificate images/PDFs. Once credentials are supplied, it becomes a horizontal snap gallery with touch swipe, keyboard access and previous/next controls.
+- The Certificates section is wired for five supplied credentials from Infosys Springboard and NVIDIA DLI. It activates once their five original PDFs and five matching preview images are uploaded under `assets/certificates/`; the gallery supports touch swipe, arrow-key navigation and previous/next controls.
 - Motion respects the visitor's reduced-motion preference.
 
 ## Project accuracy

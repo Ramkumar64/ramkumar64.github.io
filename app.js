@@ -649,7 +649,43 @@ window.addEventListener("resize",scheduleNextChapter,{passive:true});
 
 // Certificate gallery. Files are added here after the user supplies them.
 // PDF certificates get a first-page preview image and retain the original PDF link.
-const certificateItems = [];
+const certificateItems = [
+  {
+    title: "Spring REST",
+    issuer: "Infosys Springboard",
+    date: "10 NOV 2025",
+    preview: "./assets/certificates/Spring-REST-preview.jpg",
+    file: "./assets/certificates/Spring-REST.pdf"
+  },
+  {
+    title: "Spring 5 Basics with Spring Boot",
+    issuer: "Infosys Springboard",
+    date: "10 NOV 2025",
+    preview: "./assets/certificates/Spring-5-Basics-with-Spring-Boot-preview.jpg",
+    file: "./assets/certificates/Spring-5-Basics-with-Spring-Boot.pdf"
+  },
+  {
+    title: "Spring Data JPA with Boot",
+    issuer: "Infosys Springboard",
+    date: "10 NOV 2025",
+    preview: "./assets/certificates/Spring-Data-JPA-with-Boot-preview.jpg",
+    file: "./assets/certificates/Spring-Data-JPA-with-Boot.pdf"
+  },
+  {
+    title: "Fundamentals of Deep Learning",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "10 FEB 2024",
+    preview: "./assets/certificates/NVIDIA-Fundamentals-of-Deep-Learning-preview.jpg",
+    file: "./assets/certificates/NVIDIA-Fundamentals-of-Deep-Learning.pdf"
+  },
+  {
+    title: "Getting Started with AI on Jetson Nano",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "10 FEB 2024",
+    preview: "./assets/certificates/NVIDIA-Getting-Started-with-AI-on-Jetson-Nano-preview.jpg",
+    file: "./assets/certificates/NVIDIA-Getting-Started-with-AI-on-Jetson-Nano.pdf"
+  }
+];
 const certificateSection = document.getElementById("certificates");
 const certificateTrack = document.getElementById("certificateTrack");
 const certificateCounter = document.getElementById("certificateCounter");
@@ -664,7 +700,7 @@ function escapeCertificateText(value) {
 function updateCertificateControls() {
   if (!certificateTrack || !certificateItems.length) return;
   const card = certificateTrack.querySelector(".certificate-card");
-  const gap = 20;
+  const gap = parseFloat(getComputedStyle(certificateTrack).columnGap) || 20;
   const stride = card ? card.getBoundingClientRect().width + gap : 1;
   const current = Math.min(certificateItems.length - 1,Math.max(0,Math.round(certificateTrack.scrollLeft / stride)));
   if (certificateCounter) certificateCounter.textContent = String(current + 1).padStart(2,"0") + " / " + String(certificateItems.length).padStart(2,"0");
@@ -684,12 +720,24 @@ function addCertificateNavLink() {
     const contact = mobile.querySelector('a[href="#contact"]');
     const link = document.createElement("a");
     link.href = "#certificates";link.dataset.certificateNav = "true";
-    link.innerHTML = 'Certificates <span>06</span>';
+    link.innerHTML = 'Certificates <span>05</span>';
     if (contact) mobile.insertBefore(link,contact); else mobile.append(link);
   }
 }
-function renderCertificates() {
+async function renderCertificates() {
   if (!certificateSection || !certificateTrack || !certificateItems.length) return;
+  // Keep the section hidden until every preview and original PDF has been uploaded.
+  // This avoids exposing empty cards while the user adds the assets bundle to GitHub.
+  const assets = certificateItems.flatMap(item => [item.preview, item.file]);
+  const ready = await Promise.all(assets.map(async path => {
+    try {
+      const response = await fetch(path, { method: "HEAD", cache: "no-store" });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  }));
+  if (ready.some(isReady => !isReady)) return;
   certificateSection.hidden = false;
   certificateTrack.innerHTML = certificateItems.map((item,index) => {
     const title = escapeCertificateText(item.title);
@@ -722,7 +770,16 @@ certificateNext?.addEventListener("click",() => {
   certificateTrack.scrollBy({left:certificateTrack.clientWidth * .82,behavior:reducedMotion ? "auto" : "smooth"});
 });
 certificateTrack?.addEventListener("scroll",() => requestAnimationFrame(updateCertificateControls),{passive:true});
-renderCertificates();
+certificateTrack?.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight" && certificateNext && !certificateNext.disabled) {
+    event.preventDefault();
+    certificateNext.click();
+  } else if (event.key === "ArrowLeft" && certificatePrev && !certificatePrev.disabled) {
+    event.preventDefault();
+    certificatePrev.click();
+  }
+});
+void renderCertificates();
 updateNextChapter();
 // Gentle hero depth tied to page progress; no scroll-jacking or forced snapping.
 const heroSection = document.querySelector(".hero-section");

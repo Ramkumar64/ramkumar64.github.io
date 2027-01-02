@@ -42,7 +42,8 @@ assert.ok(!html.includes('class="chapter-rail"'), "Large side chapter rail must 
 assert.ok(html.includes('id="nextChapterNudge"') && html.includes('id="nextChapterName"'), "Next chapter navigation is required");
 assert.ok(js.includes("function updateNextChapter") && js.includes("nextChapterNudge.href = next.href"), "Next chapter cue must track the active section");
 assert.ok(html.includes('id="certificateTrack"') && html.includes('id="certificatePrev"') && html.includes('id="certificateNext"'), "Swipeable certificate gallery controls are required");
-assert.ok(js.includes("const certificateItems = [];") && js.includes("function renderCertificates") && js.includes("certificateTrack.scrollBy"), "Certificate gallery rendering and controls are required");
+assert.ok(js.includes('title: "Spring REST"') && js.includes('title: "Spring 5 Basics with Spring Boot"') && js.includes('title: "Spring Data JPA with Boot"') && js.includes('title: "Fundamentals of Deep Learning"') && js.includes('title: "Getting Started with AI on Jetson Nano"'), "All five certificate entries are required");
+assert.ok(js.includes("async function renderCertificates") && js.includes('method: "HEAD"') && js.includes("certificateTrack.scrollBy") && js.includes('event.key === "ArrowRight"'), "Certificate rendering must wait for its assets and support keyboard navigation");
 assert.ok(css.includes(".certificate-track") && css.includes("scroll-snap-type:x mandatory") && css.includes("touch-action:pan-x pan-y"), "Certificate gallery must support touch swipe and scroll snapping");
 assert.ok(css.includes("scroll-behavior:smooth") && css.includes("transition:opacity .68s"), "Smooth native scrolling and soft section transitions are required");
 assert.ok(readme.includes("large side chapter panel has been removed") && readme.includes("horizontal snap gallery"), "README must document the navigation and certificates gallery");
