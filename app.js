@@ -711,17 +711,28 @@ function addCertificateNavLink() {
   const desktop = document.querySelector(".desktop-nav");
   const mobile = document.querySelector(".mobile-nav");
   if (desktop && !desktop.querySelector('[data-certificate-nav]')) {
-    const contact = desktop.querySelector('a[href="#contact"]');
+    const capabilities = desktop.querySelector('a[href="#capabilities"]');
     const link = document.createElement("a");
     link.href = "#certificates";link.textContent = "Certificates";link.dataset.certificateNav = "true";
-    if (contact) desktop.insertBefore(link,contact); else desktop.append(link);
+    if (capabilities) desktop.insertBefore(link,capabilities); else desktop.append(link);
   }
   if (mobile && !mobile.querySelector('[data-certificate-nav]')) {
-    const contact = mobile.querySelector('a[href="#contact"]');
+    const capabilities = mobile.querySelector('a[href="#capabilities"]');
     const link = document.createElement("a");
     link.href = "#certificates";link.dataset.certificateNav = "true";
     link.innerHTML = 'Certificates <span>05</span>';
-    if (contact) mobile.insertBefore(link,contact); else mobile.append(link);
+    if (capabilities) mobile.insertBefore(link,capabilities); else mobile.append(link);
+  }
+  if (mobile) {
+    const numbering = new Map([
+      ["#flow","01"],["#work","02"],["#lab","03"],["#certificates","05"],
+      ["#capabilities","06"],["#journey","07"],["#contact","08"]
+    ]);
+    mobile.querySelectorAll('a[href^="#"]').forEach(link => {
+      const number = numbering.get(link.getAttribute("href"));
+      const label = link.querySelector("span");
+      if (number && label) label.textContent = number;
+    });
   }
 }
 async function renderCertificates() {
@@ -763,12 +774,18 @@ async function renderCertificates() {
     certificateSection.dataset.numbered = "true";
   }
 }
-certificatePrev?.addEventListener("click",() => {
-  certificateTrack.scrollBy({left:-certificateTrack.clientWidth * .82,behavior:reducedMotion ? "auto" : "smooth"});
-});
-certificateNext?.addEventListener("click",() => {
-  certificateTrack.scrollBy({left:certificateTrack.clientWidth * .82,behavior:reducedMotion ? "auto" : "smooth"});
-});
+function moveCertificate(direction) {
+  if (!certificateTrack) return;
+  const card = certificateTrack.querySelector(".certificate-card");
+  if (!card) return;
+  const gap = parseFloat(getComputedStyle(certificateTrack).columnGap) || 20;
+  const stride = card.getBoundingClientRect().width + gap;
+  const current = Math.min(certificateItems.length - 1,Math.max(0,Math.round(certificateTrack.scrollLeft / stride)));
+  const target = Math.min(certificateItems.length - 1,Math.max(0,current + direction));
+  certificateTrack.scrollTo({left:target * stride,behavior:reducedMotion ? "auto" : "smooth"});
+}
+certificatePrev?.addEventListener("click",() => moveCertificate(-1));
+certificateNext?.addEventListener("click",() => moveCertificate(1));
 certificateTrack?.addEventListener("scroll",() => requestAnimationFrame(updateCertificateControls),{passive:true});
 certificateTrack?.addEventListener("keydown", event => {
   if (event.key === "ArrowRight" && certificateNext && !certificateNext.disabled) {
